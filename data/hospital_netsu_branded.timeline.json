@@ -1,0 +1,89 @@
+{
+  "episodeId": "hospital_netsu_branded",
+  "fps": 30,
+  "totalDurationSec": 31.056,
+  "totalFrames": 932,
+  "audioFile": "audio/hospital_netsu_branded.mp3",
+  "segments": [
+    {
+      "id": "opening_hello",
+      "text": "こんにちは！",
+      "startSec": 0.4,
+      "endSec": 1.008,
+      "startFrame": 12,
+      "endFrame": 30
+    },
+    {
+      "id": "opening_topic",
+      "text": "きょうは、びょういんで つかう ことばを べんきょうしましょう。",
+      "startSec": 1.208,
+      "endSec": 4.3414,
+      "startFrame": 36,
+      "endFrame": 130
+    },
+    {
+      "id": "intro",
+      "text": "きょうのことばは、「ねつがある」です。",
+      "startSec": 5.3414,
+      "endSec": 7.7298,
+      "startFrame": 160,
+      "endFrame": 232
+    },
+    {
+      "id": "context",
+      "text": "からだが あついとき、びょういんで つかいます。",
+      "startSec": 8.7297,
+      "endSec": 11.7065,
+      "startFrame": 262,
+      "endFrame": 351
+    },
+    {
+      "id": "example",
+      "text": "たとえば、「きのうから ねつが あります。」",
+      "startSec": 12.7065,
+      "endSec": 15.3103,
+      "startFrame": 381,
+      "endFrame": 459
+    },
+    {
+      "id": "repeat_prompt",
+      "text": "いっしょに いってみましょう。",
+      "startSec": 16.3103,
+      "endSec": 17.6983,
+      "startFrame": 489,
+      "endFrame": 531
+    },
+    {
+      "id": "repeat_phrase",
+      "text": "「ねつが あります。」",
+      "startSec": 18.4483,
+      "endSec": 19.3902,
+      "startFrame": 553,
+      "endFrame": 582
+    },
+    {
+      "id": "closing_thanks",
+      "text": "おつかれさまでした！",
+      "startSec": 22.4902,
+      "endSec": 23.4465,
+      "startFrame": 675,
+      "endFrame": 703
+    },
+    {
+      "id": "closing_cta",
+      "text": "よかったら、チャンネル登録と高評価、コメントもよろしくお願いします！",
+      "startSec": 23.6465,
+      "endSec": 28.2894,
+      "startFrame": 709,
+      "endFrame": 849
+    },
+    {
+      "id": "closing_bye",
+      "text": "また次の動画で会いましょう！",
+      "startSec": 28.5394,
+      "endSec": 30.1251,
+      "startFrame": 856,
+      "endFrame": 904
+    }
+  ]
+}

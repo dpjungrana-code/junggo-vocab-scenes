@@ -1,16 +1,58 @@
 import React from 'react';
 import { Composition } from 'remotion';
+import ep01EpisodeJson from '../data/ep01_hospital_flow.json';
+import ep01TimelineJson from '../data/ep01_hospital_flow.timeline.json';
+import hospitalNetsuBrandedEpisodeJson from '../data/episodes/hospital_netsu_branded.json';
 import hospitalNetsuEpisodeJson from '../data/episodes/hospital_netsu.json';
+import hospitalNetsuBrandedTimelineJson from '../data/hospital_netsu_branded.timeline.json';
 import hospitalNetsuTimelineJson from '../data/hospital_netsu.timeline.json';
+import { BrandedLessonVideo } from './compositions/BrandedLessonVideo';
 import { VocabSceneVideo } from './compositions/VocabSceneVideo';
+import {
+  FlowEpisodeVideo,
+  calculateFlowMetadata,
+} from './compositions/flow/FlowEpisodeVideo';
+import type { FlowEpisode, FlowTimeline } from './types/flow';
 import type { EpisodeData, EpisodeTimeline } from './types/episode';
 
 const hospitalNetsuEpisode = hospitalNetsuEpisodeJson as EpisodeData;
 const hospitalNetsuTimeline = hospitalNetsuTimelineJson as EpisodeTimeline;
+const ep01Episode = ep01EpisodeJson as FlowEpisode;
+const ep01Timeline = ep01TimelineJson as FlowTimeline;
+const hospitalNetsuBrandedEpisode = hospitalNetsuBrandedEpisodeJson as EpisodeData;
+const hospitalNetsuBrandedTimeline = hospitalNetsuBrandedTimelineJson as EpisodeTimeline;
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* EP01 · 8-minute hospital flow. Resolution via --props='{"resolution":"2k"|"4k"|"1080p"}' */}
+      <Composition
+        id="ep01-hospital-flow"
+        component={FlowEpisodeVideo}
+        durationInFrames={ep01Timeline.totalFrames}
+        fps={30}
+        width={2560}
+        height={1440}
+        calculateMetadata={calculateFlowMetadata}
+        defaultProps={{
+          episode: ep01Episode,
+          timeline: ep01Timeline,
+          resolution: '2k' as const,
+        }}
+      />
+      {/* JungGo branded template: Intro → Lesson (with top header bar) → Engagement outro */}
+      <Composition
+        id="HospitalNetsuBranded"
+        component={BrandedLessonVideo}
+        durationInFrames={hospitalNetsuBrandedTimeline.totalFrames}
+        fps={hospitalNetsuBrandedTimeline.fps}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          episode: hospitalNetsuBrandedEpisode,
+          timeline: hospitalNetsuBrandedTimeline,
+        }}
+      />
       <Composition
         id="HospitalNetsu"
         component={VocabSceneVideo}

@@ -8,9 +8,32 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-const compId = process.argv[2] ?? 'HospitalNetsu';
-const outRel = process.argv[3] ?? 'out/test_hospital_netsu_1080p.mp4';
-const timelineRel = process.argv[4] ?? 'data/hospital_netsu.timeline.json';
+// Usage: node scripts/render.mjs <compId> <out.mp4> <timeline.json> [--res 2k|4k|1080p] [--crf N] [--frames a-b]
+//   --res only affects compositions that read the `resolution` prop (flow episodes such as
+//   ep01-hospital-flow): 2k = 2560x1440 (production default), 4k = 3840x2160, 1080p = 1920x1080.
+const RESOLUTIONS = { '1080p': [1920, 1080], '2k': [2560, 1440], '4k': [3840, 2160] };
+const argv = process.argv.slice(2);
+const positional = [];
+const flags = {};
+for (let i = 0; i < argv.length; i++) {
+  if (argv[i].startsWith('--')) {
+    const [k, inline] = argv[i].slice(2).split('=');
+    flags[k] = inline ?? argv[++i];
+  } else {
+    positional.push(argv[i]);
+  }
+}
+const compId = positional[0] ?? 'HospitalNetsu';
+const outRel = positional[1] ?? 'out/test_hospital_netsu_1080p.mp4';
+const timelineRel = positional[2] ?? 'data/hospital_netsu.timeline.json';
+const res = (flags.res ?? '2k').toLowerCase();
+if (!RESOLUTIONS[res]) {
+  console.error(`Unknown --res "${flags.res}". Use one of: ${Object.keys(RESOLUTIONS).join(', ')}`);
+  process.exit(1);
+}
+const crf = String(flags.crf ?? 17);
+const propsArg = `--props=${JSON.stringify({ resolution: res })}`;
+const framesArgs = flags.frames ? [`--frames=${flags.frames}`] : [];
 
 const outPath = path.resolve(ROOT, outRel);
 const timelinePath = path.resolve(ROOT, timelineRel);
@@ -49,7 +72,9 @@ async function resolveFfmpeg() {
 }
 
 if (!isLegacyMacOS()) {
-  console.log(`Rendering ${compId} natively via Remotion -> ${path.relative(ROOT, outPath)}`);
+  console.log(
+    `Rendering ${compId} (${res}: ${RESOLUTIONS[res].join('x')}, crf ${crf}) via Remotion -> ${path.relative(ROOT, outPath)}`,
+  );
   const res = spawnSync(
     'npx',
     [
@@ -60,8 +85,11 @@ if (!isLegacyMacOS()) {
       outPath,
       '--codec=h264',
       '--audio-codec=aac',
+      '--audio-bitrate=192k',
       '--pixel-format=yuv420p',
-      '--crf=20',
+      `--crf=${crf}`,
+      propsArg,
+      ...framesArgs,
     ],
     { cwd: ROOT, stdio: 'inherit' },
   );
@@ -90,6 +118,8 @@ const seqRes = spawnSync(
     '--image-format=jpeg',
     '--jpeg-quality=92',
     '--overwrite',
+    propsArg,
+    ...framesArgs,
   ],
   { cwd: ROOT, stdio: 'inherit' },
 );
@@ -141,7 +171,7 @@ const muxRes = spawnSync(
     '-pix_fmt',
     'yuv420p',
     '-crf',
-    '20',
+    crf,
     '-preset',
     'medium',
     '-c:a',

@@ -1,0 +1,421 @@
+{
+  "id": "ep01_hospital_flow",
+  "format": "flow",
+  "title": "JungGo Hospital Vocabulary EP01",
+  "outputBaseName": "JungGo_Hospital_Vocabulary_EP01",
+  "theme": "whiteboard",
+  "voice": "ja-JP-KeitaNeural",
+  "rate": "-12%",
+  "narrationRate": "-6%",
+  "pitch": "+0Hz",
+  "branding": {
+    "channelName": "JungGo",
+    "channelTagline": "Learn Japanese",
+    "logo": "images/junggo-logo.jpg",
+    "topicJpRuby": "病院[びょういん]で 使[つか]う 言葉[ことば]",
+    "topicEn": "Hospital Vocabulary",
+    "commentPrompt": "Comment a word you want to learn next! 💬",
+    "website": "nihongo.junginfojapan.com"
+  },
+  "teaser": {
+    "label": "Part 2",
+    "jpRuby": "内科[ないか]・皮膚科[ひふか]・歯科[しか]",
+    "en": "Hospital Departments"
+  },
+  "pacing": {
+    "leadIn": 0.6,
+    "after": {
+      "intro": 0.55,
+      "chapter": 1.4,
+      "word": 0.9,
+      "repeat": 2.8,
+      "situation": 1.8,
+      "examples_lead": 0.8,
+      "example": 3.8,
+      "outro": 0.3
+    },
+    "afterIntroBlock": 1.2,
+    "afterWord": 1.6,
+    "tail": 1.0
+  },
+  "intro": [
+    {
+      "text": "こんにちは！"
+    },
+    {
+      "text": "きょうは、 病院[びょういん]で 使[つか]う 言葉[ことば]を べんきょうしましょう。"
+    },
+    {
+      "text": "受付[うけつけ]から 退院[たいいん]まで、 じゅんばんに 十二[じゅうに]の 言葉[ことば]を しょうかいします。"
+    },
+    {
+      "text": "例文[れいぶん]も いっしょに、 声[こえ]に 出[だ]して れんしゅうしましょう。"
+    }
+  ],
+  "chapters": [
+    {
+      "titleJpRuby": "受付[うけつけ]",
+      "titleEn": "Reception",
+      "narration": {
+        "text": "まずは、 病院[びょういん]に 着[つ]いた ときに 使[つか]う 言葉[ことば]です。"
+      },
+      "words": [
+        {
+          "id": "uketsuke",
+          "jpRuby": "受付[うけつけ]",
+          "reading": "うけつけ",
+          "en": "Reception",
+          "scene": "reception",
+          "situation": {
+            "jpRuby": "病院[びょういん]に 着[つ]いたら、 さいしょに 受付[うけつけ]へ 行[い]きます。 名前[なまえ]を 言[い]って、 じゅんばんを まちます。",
+            "en": "When you arrive at the hospital, go to reception first. Say your name and wait for your turn."
+          },
+          "examples": [
+            {
+              "jpRuby": "受付[うけつけ]は どこですか。",
+              "en": "Where is the reception desk?"
+            },
+            {
+              "jpRuby": "まず、 受付[うけつけ]で 名前[なまえ]を 書[か]いて ください。",
+              "en": "First, please write your name at reception."
+            },
+            {
+              "jpRuby": "受付[うけつけ]は 八時半[はちじはん]からです。",
+              "en": "Reception opens at 8:30."
+            }
+          ]
+        },
+        {
+          "id": "hokensho",
+          "jpRuby": "保険証[ほけんしょう]",
+          "reading": "ほけんしょう",
+          "en": "Health Insurance Card",
+          "scene": "insurance",
+          "situation": {
+            "jpRuby": "受付[うけつけ]で 見[み]せる カードです。 保険証[ほけんしょう]が あると、 はらう お金[かね]が 少[すく]なく なります。",
+            "en": "A card you show at reception. With it, you pay less for your treatment."
+          },
+          "examples": [
+            {
+              "jpRuby": "保険証[ほけんしょう]を お願[ねが]いします。",
+              "en": "Your insurance card, please."
+            },
+            {
+              "jpRuby": "すみません、 保険証[ほけんしょう]を わすれました。",
+              "en": "Sorry, I forgot my insurance card."
+            },
+            {
+              "jpRuby": "はじめての 方[かた]は、 保険証[ほけんしょう]を 出[だ]して ください。",
+              "en": "First-time patients, please show your insurance card."
+            }
+          ]
+        },
+        {
+          "id": "yoyaku",
+          "jpRuby": "予約[よやく]",
+          "reading": "よやく",
+          "en": "Appointment / Reservation",
+          "scene": "appointment",
+          "situation": {
+            "jpRuby": "病院[びょういん]に 行[い]く 日[ひ]と 時間[じかん]を、 前[まえ]に きめる ことです。 電話[でんわ]や インターネットで できます。",
+            "en": "Deciding the day and time of your visit in advance. You can do it by phone or online."
+          },
+          "examples": [
+            {
+              "jpRuby": "予約[よやく]を したいです。",
+              "en": "I'd like to make an appointment."
+            },
+            {
+              "jpRuby": "十時[じゅうじ]に 予約[よやく]が あります。",
+              "en": "I have an appointment at ten o'clock."
+            },
+            {
+              "jpRuby": "予約[よやく]の 日[ひ]を かえても いいですか。",
+              "en": "May I change the date of my appointment?"
+            }
+          ]
+        },
+        {
+          "id": "monshinhyo",
+          "jpRuby": "問診票[もんしんひょう]",
+          "reading": "もんしんひょう",
+          "en": "Medical Questionnaire",
+          "scene": "questionnaire",
+          "situation": {
+            "jpRuby": "診察[しんさつ]の 前[まえ]に 書[か]く 紙[かみ]です。 どこが いたいか、 いつからか などを 書[か]きます。",
+            "en": "A form you fill in before the examination: where it hurts, since when, and so on."
+          },
+          "examples": [
+            {
+              "jpRuby": "この 問診票[もんしんひょう]に 書[か]いて ください。",
+              "en": "Please fill in this questionnaire."
+            },
+            {
+              "jpRuby": "問診票[もんしんひょう]を 書[か]きました。",
+              "en": "I've filled in the questionnaire."
+            },
+            {
+              "jpRuby": "英語[えいご]の 問診票[もんしんひょう]は ありますか。",
+              "en": "Do you have a questionnaire in English?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titleJpRuby": "診察[しんさつ]",
+      "titleEn": "Examination",
+      "narration": {
+        "text": "つぎは、 お医者[いしゃ]さんの 診察[しんさつ]です。"
+      },
+      "words": [
+        {
+          "id": "shinsatsu",
+          "jpRuby": "診察[しんさつ]",
+          "reading": "しんさつ",
+          "en": "Medical Examination",
+          "scene": "exam",
+          "situation": {
+            "jpRuby": "お医者[いしゃ]さんが からだを 見[み]て、 びょうきを しらべる ことです。 名前[なまえ]を よばれたら、 へやに 入[はい]ります。",
+            "en": "The doctor checks your body to find out what is wrong. When your name is called, go into the room."
+          },
+          "examples": [
+            {
+              "jpRuby": "診察[しんさつ]は 何時[なんじ]からですか。",
+              "en": "What time do examinations start?"
+            },
+            {
+              "jpRuby": "つぎの 方[かた]、 診察室[しんさつしつ]へ どうぞ。",
+              "en": "Next patient, please come into the examination room."
+            },
+            {
+              "jpRuby": "診察[しんさつ]まで どのくらい まちますか。",
+              "en": "How long is the wait until the examination?"
+            }
+          ]
+        },
+        {
+          "id": "netsu",
+          "jpRuby": "熱[ねつ]がある",
+          "reading": "ねつがある",
+          "en": "Have a fever",
+          "scene": "fever",
+          "situation": {
+            "jpRuby": "からだが あつくて、 体温[たいおん]が 高[たか]い ときに 言[い]います。 診察[しんさつ]で お医者[いしゃ]さんに つたえましょう。",
+            "en": "Say this when your body feels hot and your temperature is high. Tell the doctor during the examination."
+          },
+          "examples": [
+            {
+              "jpRuby": "きのうから 熱[ねつ]が あります。",
+              "en": "I have had a fever since yesterday."
+            },
+            {
+              "jpRuby": "熱[ねつ]が 三十八度[さんじゅうはちど] あります。",
+              "en": "I have a fever of 38 degrees."
+            },
+            {
+              "jpRuby": "熱[ねつ]が あって、 頭[あたま]も いたいです。",
+              "en": "I have a fever, and my head hurts too."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titleJpRuby": "薬局[やっきょく]・お会計[かいけい]",
+      "titleEn": "Pharmacy & Payment",
+      "narration": {
+        "text": "診察[しんさつ]の あとは、 くすりと お会計[かいけい]の 言葉[ことば]です。"
+      },
+      "words": [
+        {
+          "id": "shohosen",
+          "jpRuby": "処方箋[しょほうせん]",
+          "reading": "しょほうせん",
+          "en": "Prescription",
+          "scene": "prescription",
+          "situation": {
+            "jpRuby": "お医者[いしゃ]さんが 書[か]く、 くすりの 紙[かみ]です。 この 紙[かみ]を 薬局[やっきょく]に 持[も]って いきます。",
+            "en": "A note the doctor writes for your medicine. You take it to the pharmacy."
+          },
+          "examples": [
+            {
+              "jpRuby": "処方箋[しょほうせん]を 出[だ]しますね。",
+              "en": "I'll give you a prescription."
+            },
+            {
+              "jpRuby": "この 処方箋[しょほうせん]を 薬局[やっきょく]に 出[だ]して ください。",
+              "en": "Please hand this prescription to the pharmacy."
+            },
+            {
+              "jpRuby": "処方箋[しょほうせん]を なくして しまいました。",
+              "en": "I've lost my prescription."
+            }
+          ]
+        },
+        {
+          "id": "yakkyoku",
+          "jpRuby": "薬局[やっきょく]",
+          "reading": "やっきょく",
+          "en": "Pharmacy",
+          "scene": "pharmacy",
+          "situation": {
+            "jpRuby": "くすりを もらう ところです。 処方箋[しょほうせん]を 見[み]せると、 くすりを もらえます。",
+            "en": "The place where you get medicine. Show your prescription, and you will receive it."
+          },
+          "examples": [
+            {
+              "jpRuby": "近[ちか]くに 薬局[やっきょく]は ありますか。",
+              "en": "Is there a pharmacy nearby?"
+            },
+            {
+              "jpRuby": "薬局[やっきょく]は 病院[びょういん]の となりです。",
+              "en": "The pharmacy is next to the hospital."
+            },
+            {
+              "jpRuby": "薬局[やっきょく]で くすりを もらいました。",
+              "en": "I got my medicine at the pharmacy."
+            }
+          ]
+        },
+        {
+          "id": "okaikei",
+          "jpRuby": "お会計[かいけい]",
+          "reading": "おかいけい",
+          "en": "Payment / Checkout",
+          "scene": "payment",
+          "situation": {
+            "jpRuby": "お金[かね]を はらう ことです。 診察[しんさつ]の あと、 名前[なまえ]を よばれたら はらいます。",
+            "en": "Paying the bill. After the examination, you pay when your name is called."
+          },
+          "examples": [
+            {
+              "jpRuby": "お会計[かいけい]は いくらですか。",
+              "en": "How much is the bill?"
+            },
+            {
+              "jpRuby": "カードで お会計[かいけい]できますか。",
+              "en": "Can I pay by card?"
+            },
+            {
+              "jpRuby": "お会計[かいけい]で お名前[なまえ]を およびします。",
+              "en": "We will call your name for payment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titleJpRuby": "入院[にゅういん]・退院[たいいん]",
+      "titleEn": "Hospital Stay",
+      "narration": {
+        "text": "さいごに、 入院[にゅういん]と 退院[たいいん]の 言葉[ことば]です。"
+      },
+      "words": [
+        {
+          "id": "nyuin",
+          "jpRuby": "入院[にゅういん]",
+          "reading": "にゅういん",
+          "en": "Hospitalization",
+          "scene": "hospitalization",
+          "situation": {
+            "jpRuby": "びょうきや けがで、 病院[びょういん]に とまる ことです。 何日[なんにち]か 病院[びょういん]で ねて、 なおします。",
+            "en": "Staying at the hospital because of an illness or injury. You sleep there for a few days to get better."
+          },
+          "examples": [
+            {
+              "jpRuby": "一週間[いっしゅうかん] 入院[にゅういん]します。",
+              "en": "I will be in the hospital for a week."
+            },
+            {
+              "jpRuby": "入院[にゅういん]が ひつようですか。",
+              "en": "Do I need to be hospitalized?"
+            },
+            {
+              "jpRuby": "母[はは]が 入院[にゅういん]して います。",
+              "en": "My mother is in the hospital."
+            }
+          ]
+        },
+        {
+          "id": "taiin",
+          "jpRuby": "退院[たいいん]",
+          "reading": "たいいん",
+          "en": "Discharge from hospital",
+          "scene": "discharge",
+          "situation": {
+            "jpRuby": "びょうきが よく なって、 病院[びょういん]から 家[いえ]に 帰[かえ]る ことです。 入院[にゅういん]の はんたいです。",
+            "en": "Getting better and going home from the hospital. It is the opposite of 入院."
+          },
+          "examples": [
+            {
+              "jpRuby": "あした 退院[たいいん]できます。",
+              "en": "I can leave the hospital tomorrow."
+            },
+            {
+              "jpRuby": "退院[たいいん]は いつですか。",
+              "en": "When can I leave the hospital?"
+            },
+            {
+              "jpRuby": "退院[たいいん]、 おめでとう ございます。",
+              "en": "Congratulations on leaving the hospital!"
+            }
+          ]
+        },
+        {
+          "id": "odaijini",
+          "jpRuby": "お大事[だいじ]に",
+          "reading": "おだいじに",
+          "en": "Take care / Get well soon",
+          "scene": "getwell",
+          "situation": {
+            "jpRuby": "びょうきや けがの 人[ひと]に 言[い]う、 やさしい 言葉[ことば]です。 病院[びょういん]の 人[ひと]も、 帰[かえ]る ときに 言[い]います。",
+            "en": "A kind phrase for someone who is sick or hurt. Hospital staff also say it when you leave."
+          },
+          "examples": [
+            {
+              "jpRuby": "どうぞ、 お大事[だいじ]に。",
+              "en": "Please take care."
+            },
+            {
+              "jpRuby": "かぜですか。 お大事[だいじ]に して ください。",
+              "en": "A cold? Please take good care of yourself."
+            },
+            {
+              "jpRuby": "ありがとう ございました。 お大事[だいじ]に。",
+              "en": "Thank you very much. Get well soon."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "outro": [
+    {
+      "id": "thanks",
+      "text": "おつかれさまでした！",
+      "rate": "+4%"
+    },
+    {
+      "id": "recap",
+      "text": "きょうは、 病院[びょういん]で 使[つか]う 言葉[ことば]を 十二[じゅうに] べんきょうしました。",
+      "rate": "+4%"
+    },
+    {
+      "id": "cta",
+      "text": "よかったら、 チャンネル登録[とうろく]と 高評価[こうひょうか]、 コメントも よろしく お願[ねが]いします！",
+      "rate": "+4%"
+    },
+    {
+      "id": "teaser",
+      "text": "つぎの パート2では、 内科[ないか]、 皮膚科[ひふか]、 歯科[しか]など、 病院[びょういん]の 科[か]の 名前[なまえ]を べんきょうします。",
+      "say": "つぎの パートツーでは、 ないか、 ひふか、 しか など、 びょういんの かの なまえを べんきょうします。",
+      "rate": "+4%"
+    },
+    {
+      "id": "bye",
+      "text": "また 次[つぎ]の 動画[どうが]で 会[あ]いましょう！",
+      "rate": "+4%"
+    }
+  ]
+}

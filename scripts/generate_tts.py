@@ -13,6 +13,7 @@ import glob
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -22,6 +23,75 @@ import edge_tts
 
 ROOT = Path(__file__).resolve().parent.parent
 FPS = 30
+TTS_CONCURRENCY = int(os.environ.get("TTS_CONCURRENCY", "4"))
+
+# Ruby markup: a kanji run followed by [reading], e.g. 病院[びょういん]. Kana before the kanji is not part of the base.
+KANJI = r"[\u3005\u3006\u30F6\u4E00-\u9FFF]+"
+RUBY_RE = re.compile(rf"({KANJI})\[([^\]]+)\]")
+
+
+def ruby_to_kana(text: str) -> str:
+    """Replace 漢字[かな] with its reading so TTS always matches the on-screen furigana."""
+    return RUBY_RE.sub(r"\2", text)
+
+
+ORDINALS = {"first": "さいしょの 言葉[ことば]は、", "next": "つぎの 言葉[ことば]は、", "last": "さいごの 言葉[ことば]は、"}
+EXAMPLES_LEAD = "例文[れいぶん]を 見[み]てみましょう。"
+
+
+def flatten_flow_episode(episode: dict) -> list[dict]:
+    """Expand a structured "flow" episode (intro → chapters → words → outro) into timed TTS segments.
+
+    Every segment carries metadata (kind / chapter / word / example) that the Remotion
+    composition uses to stage the visuals.
+    """
+    pacing = episode.get("pacing") or {}
+    after = pacing.get("after") or {}
+    lesson_rate = episode.get("rate", "-12%")
+    narr_rate = episode.get("narrationRate", lesson_rate)
+
+    def line(seg_id: str, kind: str, text: str, say: str | None, rate: str, **meta) -> dict:
+        return {
+            "id": seg_id,
+            "kind": kind,
+            "text": text,
+            "say": say if say is not None else ruby_to_kana(text),
+            "rate": rate,
+            "pauseAfter": float(after.get(kind, 0.6)),
+            **meta,
+        }
+
+    segs: list[dict] = []
+    for i, ln in enumerate(episode.get("intro", [])):
+        segs.append(line(f"intro_{i + 1}", "intro", ln["text"], ln.get("say"), ln.get("rate", narr_rate), key=f"intro_{i + 1}"))
+    if segs:
+        segs[-1]["pauseAfter"] = float(pacing.get("afterIntroBlock", segs[-1]["pauseAfter"]))
+
+    total_words = sum(len(ch["words"]) for ch in episode["chapters"])
+    w_idx = 0
+    for c_idx, ch in enumerate(episode["chapters"]):
+        nar = ch["narration"]
+        segs.append(line(f"ch{c_idx + 1}", "chapter", nar["text"], nar.get("say"), nar.get("rate", narr_rate), chapter=c_idx))
+        for word in ch["words"]:
+            tag = f"w{w_idx + 1:02d}"
+            ordinal = ORDINALS["first" if w_idx == 0 else "last" if w_idx == total_words - 1 else "next"]
+            meta = {"chapter": c_idx, "word": w_idx}
+            segs.append(line(f"{tag}_word", "word", f"{ordinal}「{word['jpRuby']}」です。", None, narr_rate, **meta))
+            segs.append(line(f"{tag}_repeat", "repeat", f"{word['jpRuby']}。", f"{word['reading']}。", lesson_rate, **meta))
+            sit = word["situation"]
+            segs.append(line(f"{tag}_situation", "situation", sit["jpRuby"], sit.get("say"), lesson_rate, **meta))
+            segs.append(line(f"{tag}_lead", "examples_lead", EXAMPLES_LEAD, None, narr_rate, **meta))
+            for e_idx, ex in enumerate(word["examples"]):
+                segs.append(
+                    line(f"{tag}_ex{e_idx + 1}", "example", ex["jpRuby"], ex.get("say"), lesson_rate, example=e_idx, **meta)
+                )
+            segs[-1]["pauseAfter"] += float(pacing.get("afterWord", 0.0))
+            w_idx += 1
+
+    for ln in episode.get("outro", []):
+        segs.append(line(f"outro_{ln['id']}", "outro", ln["text"], ln.get("say"), ln.get("rate", narr_rate), key=ln["id"]))
+    segs[-1]["pauseAfter"] = float(pacing.get("tail", 1.5))
+    return segs
 
 
 def find_media_tool(name: str) -> str:
@@ -168,24 +238,47 @@ def build_episode_audio(episode_path: Path, timeline_out: Path | None = None) ->
     voice = episode.get("voice", "ja-JP-KeitaNeural")
     rate = episode.get("rate", "-12%")
     pitch = episode.get("pitch", "+0Hz")
-    segments = episode["segments"]
+    if episode.get("format") == "flow":
+        segments = flatten_flow_episode(episode)
+        # Per-segment pauses are already resolved; keep only leadIn from the pacing block
+        episode = {**episode, "pacing": {"leadIn": (episode.get("pacing") or {}).get("leadIn", 0.35)}}
+    else:
+        segments = episode["segments"]
 
     cache_dir = ROOT / ".cache" / "tts" / ep_id
     cache_dir.mkdir(parents=True, exist_ok=True)
     public_audio_dir = ROOT / "public" / "audio"
     public_audio_dir.mkdir(parents=True, exist_ok=True)
 
-    seg_wavs: list[tuple[dict, Path, float]] = []
+    jobs: list[tuple[dict, str, str, Path, Path]] = []
     for idx, seg in enumerate(segments):
         say_text = seg.get("say", seg["text"])
+        # Optional per-segment speaking rate (e.g. slightly brisker intro/outro, slow N5 lesson core)
+        seg_rate = seg.get("rate", rate)
         key = hashlib.sha1(
-            json.dumps([voice, rate, pitch, say_text], ensure_ascii=False).encode("utf-8")
+            json.dumps([voice, seg_rate, pitch, say_text], ensure_ascii=False).encode("utf-8")
         ).hexdigest()[:16]
         raw_mp3 = cache_dir / f"{idx:02d}_{seg['id']}_{key}.mp3"
         clean_wav = cache_dir / f"{idx:02d}_{seg['id']}_{key}.wav"
+        jobs.append((seg, say_text, seg_rate, raw_mp3, clean_wav))
 
-        if not raw_mp3.exists() or raw_mp3.stat().st_size < 512:
-            asyncio.run(synth_line(say_text, voice, rate, pitch, raw_mp3))
+    missing = [j for j in jobs if not j[3].exists() or j[3].stat().st_size < 512]
+    if missing:
+        print(f"Synthesizing {len(missing)}/{len(jobs)} lines with {voice} (concurrency {TTS_CONCURRENCY})...")
+
+        async def synth_all() -> None:
+            sem = asyncio.Semaphore(max(1, TTS_CONCURRENCY))
+
+            async def one(job: tuple[dict, str, str, Path, Path]) -> None:
+                async with sem:
+                    await synth_line(job[1], voice, job[2], pitch, job[3])
+
+            await asyncio.gather(*(one(j) for j in missing))
+
+        asyncio.run(synth_all())
+
+    seg_wavs: list[tuple[dict, Path, float]] = []
+    for seg, _say, _rate, raw_mp3, clean_wav in jobs:
         if not clean_wav.exists():
             trim_and_normalize_wav(ffmpeg_bin, raw_mp3, clean_wav)
         dur = ffprobe_duration(ffprobe_bin, clean_wav)
@@ -193,13 +286,20 @@ def build_episode_audio(episode_path: Path, timeline_out: Path | None = None) ->
 
     speech_sum = sum(d for _, _, d in seg_wavs)
 
-    # Default pauses for N5 comprehension
-    intro_pad = 0.35
-    gaps = [0.45 for _ in range(max(0, len(seg_wavs) - 1))]
-    outro_hold = 1.45
+    # Default pauses for N5 comprehension. Episodes may override them explicitly:
+    #   episode["pacing"] = {"leadIn": s, "gap": s, "tail": s}
+    #   segment["pauseAfter"] = s  (silence after that segment; on the last one it is the tail)
+    pacing = episode.get("pacing") or {}
+    explicit_pacing = bool(pacing) or any("pauseAfter" in s for s in segments)
+    default_gap = float(pacing.get("gap", 0.45))
+    intro_pad = float(pacing.get("leadIn", 0.35))
+    gaps = [
+        float(seg.get("pauseAfter", default_gap)) for seg, _, _ in seg_wavs[:-1]
+    ]
+    outro_hold = float(seg_wavs[-1][0].get("pauseAfter", pacing.get("tail", 1.45)))
 
-    # For 5-segment test clips, keep total duration strictly within [15.2, 19.6]s
-    if len(seg_wavs) == 5:
+    # For 5-segment test clips without explicit pacing, keep total within [15.2, 19.6]s
+    if len(seg_wavs) == 5 and not explicit_pacing:
         total_pauses = intro_pad + sum(gaps) + outro_hold
         target_total = speech_sum + total_pauses
         if target_total < 15.5:
@@ -229,16 +329,18 @@ def build_episode_audio(episode_path: Path, timeline_out: Path | None = None) ->
     for i, (seg, wav_path, dur) in enumerate(seg_wavs):
         start_sec = round(cursor, 4)
         end_sec = round(cursor + dur, 4)
-        timeline_segments.append(
-            {
-                "id": seg["id"],
-                "text": seg["text"],
-                "startSec": start_sec,
-                "endSec": end_sec,
-                "startFrame": int(round(start_sec * FPS)),
-                "endFrame": int(round(end_sec * FPS)),
-            }
-        )
+        entry = {
+            "id": seg["id"],
+            "text": seg["text"],
+            "startSec": start_sec,
+            "endSec": end_sec,
+            "startFrame": int(round(start_sec * FPS)),
+            "endFrame": int(round(end_sec * FPS)),
+        }
+        for meta_key in ("kind", "key", "chapter", "word", "example"):
+            if meta_key in seg:
+                entry[meta_key] = seg[meta_key]
+        timeline_segments.append(entry)
         concat_entries.append(wav_path)
         cursor += dur
         if i < len(gaps) and gaps[i] > 0.02:

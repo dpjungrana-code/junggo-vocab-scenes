@@ -8,6 +8,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { FuriganaText } from '../components/FuriganaText';
+import { BrandHeaderBar } from '../components/branding/BrandHeaderBar';
 import {
   AnimatedSketchPath,
   SketchCard,
@@ -24,6 +25,7 @@ import {
 import { sketchArrow } from '../engine/sketch';
 import { getTheme, getThemeFontFamily } from '../themes';
 import type {
+  EpisodeBranding,
   EpisodeData,
   EpisodeSegmentSpec,
   EpisodeTimeline,
@@ -35,7 +37,14 @@ export interface VocabSceneVideoProps {
   episode: EpisodeData;
   timeline: EpisodeTimeline;
   themeOverride?: ThemeId;
+  /** When set, replaces the classic badge strip with the JungGo branded header bar. */
+  branding?: EpisodeBranding;
+  /** Set to false when a parent composition plays one continuous voiceover. */
+  withAudio?: boolean;
 }
+
+/** Extra downward shift of lesson content when the taller branded header is shown. */
+const BRANDED_CONTENT_SHIFT = 22;
 
 function getSegment(
   segments: TimelineSegment[],
@@ -48,6 +57,8 @@ export const VocabSceneVideo: React.FC<VocabSceneVideoProps> = ({
   episode,
   timeline,
   themeOverride,
+  branding,
+  withAudio = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -129,6 +140,8 @@ export const VocabSceneVideo: React.FC<VocabSceneVideoProps> = ({
     extrapolateRight: 'clamp',
   });
 
+  const contentShift = branding ? BRANDED_CONTENT_SHIFT : 0;
+
   const arrowColor =
     theme.id === 'sketchnote' ? theme.palette.subtitleAccent : theme.palette.accent;
 
@@ -143,12 +156,20 @@ export const VocabSceneVideo: React.FC<VocabSceneVideoProps> = ({
       }}
     >
       {/* Synced ja-JP-KeitaNeural Easy Japanese voiceover */}
-      <Audio src={staticFile(timeline.audioFile)} />
+      {withAudio ? <Audio src={staticFile(timeline.audioFile)} /> : null}
 
       {/* 4-style material surface backdrop */}
       <ThemeBackdrop theme={theme} titleJp="やさしい日本語" />
 
-      {/* Top Header Strip */}
+      {/* Top Header: JungGo branded bar, or the classic badge strip */}
+      {branding ? (
+        <BrandHeaderBar
+          branding={branding}
+          theme={theme}
+          bodyFont={bodyFont}
+          displayFont={displayFont}
+        />
+      ) : (
       <div
         style={{
           position: 'absolute',
@@ -193,12 +214,13 @@ export const VocabSceneVideo: React.FC<VocabSceneVideoProps> = ({
           </span>
         </div>
       </div>
+      )}
 
       {/* Hero Target Vocabulary Card (y: 122..278) */}
       <div
         style={{
           position: 'absolute',
-          top: 122,
+          top: 122 + contentShift,
           left: 0,
           right: 0,
           display: 'flex',
@@ -287,7 +309,7 @@ export const VocabSceneVideo: React.FC<VocabSceneVideoProps> = ({
       <div
         style={{
           position: 'absolute',
-          top: 296,
+          top: 296 + contentShift,
           left: 72,
           right: 72,
           height: 330,
@@ -366,7 +388,7 @@ export const VocabSceneVideo: React.FC<VocabSceneVideoProps> = ({
       <div
         style={{
           position: 'absolute',
-          top: 644,
+          top: 644 + contentShift,
           left: 0,
           right: 0,
           display: 'flex',

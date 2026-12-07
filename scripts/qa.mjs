@@ -35,6 +35,9 @@ async function findFfprobe() {
 
 const videoArg = process.argv[2] ?? 'out/test_hospital_netsu_1080p.mp4';
 const timelineArg = process.argv[3] ?? 'data/hospital_netsu.timeline.json';
+// Optional duration window in seconds (defaults match the original 15–20s test clip)
+const minDur = Number(process.argv[4] ?? 15);
+const maxDur = Number(process.argv[5] ?? 20);
 
 const videoPath = path.resolve(ROOT, videoArg);
 const timelinePath = path.resolve(ROOT, timelineArg);
@@ -113,8 +116,10 @@ if (vStream.width !== 1920 || vStream.height !== 1080) {
 }
 if (aStream.codec_name !== 'aac') failures.push(`Expected aac, got ${aStream.codec_name}`);
 if (aStream.channels !== 2) failures.push(`Expected 2 audio channels (stereo), got ${aStream.channels}`);
-if (formatDur < 15.0 || formatDur > 20.0) {
-  failures.push(`Expected duration between 15.0s and 20.0s, got ${formatDur.toFixed(2)}s`);
+if (formatDur < minDur || formatDur > maxDur) {
+  failures.push(
+    `Expected duration between ${minDur.toFixed(1)}s and ${maxDur.toFixed(1)}s, got ${formatDur.toFixed(2)}s`,
+  );
 }
 if (syncDelta > 0.25) failures.push(`A/V sync delta too large: ${syncDelta.toFixed(3)}s`);
 

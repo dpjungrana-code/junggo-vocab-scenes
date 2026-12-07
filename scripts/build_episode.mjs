@@ -37,6 +37,15 @@ if (!fs.existsSync(epPath)) {
 }
 
 const episode = JSON.parse(fs.readFileSync(epPath, 'utf-8'));
+if (episode.format === 'flow') {
+  console.error(
+    `"${episode.id}" is a long-form flow episode. Build it with:\n` +
+      `  python3 scripts/generate_tts.py ${opts.episode}\n` +
+      `  node scripts/stills_flow.mjs ${episode.id} --res 2k   # local stills\n` +
+      `  node scripts/render_colab.mjs --episode ${episode.id} --res 2k   # full render (Colab)`,
+  );
+  process.exit(1);
+}
 if (!episode.id || !episode.theme || !Array.isArray(episode.segments) || episode.segments.length === 0) {
   console.error('Invalid episode JSON: expected id, theme, and non-empty segments');
   process.exit(1);

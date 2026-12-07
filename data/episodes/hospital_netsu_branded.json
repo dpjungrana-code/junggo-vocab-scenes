@@ -1,0 +1,97 @@
+{
+  "id": "hospital_netsu_branded",
+  "theme": "whiteboard",
+  "level": "JLPT N5",
+  "category": {
+    "jp": "びょういん",
+    "en": "Hospital"
+  },
+  "targetWord": {
+    "jpRuby": "熱[ねつ]がある",
+    "reading": "ねつがある",
+    "en": "Have a fever"
+  },
+  "example": {
+    "jpRuby": "きのうから 熱[ねつ]が あります。",
+    "en": "I have had a fever since yesterday.",
+    "highlight": "熱[ねつ]が あります"
+  },
+  "sceneVisuals": {
+    "temperature": "38.5°C",
+    "hospitalLabel": "びょういん"
+  },
+  "branding": {
+    "channelName": "JungGo",
+    "channelTagline": "Learn Japanese",
+    "logo": "images/junggo-logo.jpg",
+    "topicJpRuby": "病院[びょういん]で 使[つか]う 言葉[ことば]",
+    "topicEn": "Hospital Vocabulary",
+    "commentPrompt": "Comment a word you want to learn next! 💬",
+    "website": "nihongo.junginfojapan.com"
+  },
+  "voice": "ja-JP-KeitaNeural",
+  "rate": "-12%",
+  "pitch": "+0Hz",
+  "pacing": {
+    "leadIn": 0.4
+  },
+  "segments": [
+    {
+      "id": "opening_hello",
+      "text": "こんにちは！",
+      "rate": "+0%",
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "opening_topic",
+      "text": "きょうは、びょういんで つかう ことばを べんきょうしましょう。",
+      "rate": "+0%",
+      "pauseAfter": 1.0
+    },
+    {
+      "id": "intro",
+      "text": "きょうのことばは、「ねつがある」です。",
+      "pauseAfter": 1.0
+    },
+    {
+      "id": "context",
+      "text": "からだが あついとき、びょういんで つかいます。",
+      "pauseAfter": 1.0
+    },
+    {
+      "id": "example",
+      "text": "たとえば、「きのうから ねつが あります。」",
+      "pauseAfter": 1.0
+    },
+    {
+      "id": "repeat_prompt",
+      "text": "いっしょに いってみましょう。",
+      "pauseAfter": 0.75
+    },
+    {
+      "id": "repeat_phrase",
+      "text": "「ねつが あります。」",
+      "pauseAfter": 3.1
+    },
+    {
+      "id": "closing_thanks",
+      "text": "おつかれさまでした！",
+      "rate": "+6%",
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "closing_cta",
+      "text": "よかったら、チャンネル登録と高評価、コメントもよろしくお願いします！",
+      "say": "よかったら、チャンネルとうろくと こうひょうか、コメントも よろしく おねがいします！",
+      "rate": "+6%",
+      "pauseAfter": 0.25
+    },
+    {
+      "id": "closing_bye",
+      "text": "また次の動画で会いましょう！",
+      "say": "また つぎの どうがで あいましょう！",
+      "rate": "+6%",
+      "pauseAfter": 0.9
+    }
+  ]
+}
