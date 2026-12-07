@@ -1,0 +1,38 @@
+{
+  "name": "junggo-vocab-scenes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Modular Remotion framework for JLPT N5 Easy Japanese (やさしい日本語) vocabulary videos with 4 switchable visual themes inspired by lemo-opuscar.",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "tts:test": ".venv/bin/python scripts/generate_tts.py data/episodes/hospital_netsu.json",
+    "build:episode": "node scripts/build_episode.mjs",
+    "render:test": "node scripts/render.mjs HospitalNetsu out/test_hospital_netsu_1080p.mp4 data/hospital_netsu.timeline.json",
+    "qa:test": "node scripts/qa.mjs out/test_hospital_netsu_1080p.mp4 data/hospital_netsu.timeline.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src scripts",
+    "check": "npm run typecheck && npm run lint"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@remotion/eslint-plugin": "^4.0.548",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.0.4",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "globals": "^16.5.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "hospital_netsu",
+  "theme": "whiteboard",
+  "level": "JLPT N5",
+  "category": {
+    "jp": "びょういん",
+    "en": "Hospital"
+  },
+  "targetWord": {
+    "jpRuby": "熱[ねつ]がある",
+    "reading": "ねつがある",
+    "en": "Have a fever"
+  },
+  "example": {
+    "jpRuby": "きのうから 熱[ねつ]が あります。",
+    "en": "I have had a fever since yesterday.",
+    "highlight": "熱[ねつ]が あります"
+  },
+  "sceneVisuals": {
+    "temperature": "38.5°C",
+    "hospitalLabel": "びょういん"
+  },
+  "voice": "ja-JP-KeitaNeural",
+  "rate": "-12%",
+  "pitch": "+0Hz",
+  "segments": [
+    {
+      "id": "intro",
+      "text": "きょうのことばは、「ねつがある」です。"
+    },
+    {
+      "id": "context",
+      "text": "からだが あついとき、びょういんで つかいます。"
+    },
+    {
+      "id": "example",
+      "text": "たとえば、「きのうから ねつが あります。」"
+    },
+    {
+      "id": "repeat_prompt",
+      "text": "いっしょに いってみましょう。"
+    },
+    {
+      "id": "repeat_phrase",
+      "text": "「ねつが あります。」"
+    }
+  ]
+}

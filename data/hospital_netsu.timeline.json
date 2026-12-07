@@ -1,0 +1,49 @@
+{
+  "episodeId": "hospital_netsu",
+  "fps": 30,
+  "totalDurationSec": 16.032,
+  "totalFrames": 481,
+  "audioFile": "audio/hospital_netsu.mp3",
+  "segments": [
+    {
+      "id": "intro",
+      "text": "きょうのことばは、「ねつがある」です。",
+      "startSec": 0.554,
+      "endSec": 2.9424,
+      "startFrame": 17,
+      "endFrame": 88
+    },
+    {
+      "id": "context",
+      "text": "からだが あついとき、びょういんで つかいます。",
+      "startSec": 3.6554,
+      "endSec": 6.6321,
+      "startFrame": 110,
+      "endFrame": 199
+    },
+    {
+      "id": "example",
+      "text": "たとえば、「きのうから ねつが あります。」",
+      "startSec": 7.3451,
+      "endSec": 9.949,
+      "startFrame": 220,
+      "endFrame": 298
+    },
+    {
+      "id": "repeat_prompt",
+      "text": "いっしょに いってみましょう。",
+      "startSec": 10.662,
+      "endSec": 12.0499,
+      "startFrame": 320,
+      "endFrame": 361
+    },
+    {
+      "id": "repeat_phrase",
+      "text": "「ねつが あります。」",
+      "startSec": 12.7629,
+      "endSec": 13.7037,
+      "startFrame": 383,
+      "endFrame": 411
+    }
+  ]
+}
