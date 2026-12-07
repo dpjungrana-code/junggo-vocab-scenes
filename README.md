@@ -160,14 +160,18 @@ Use `npm run dev` to scrub the full episode in Remotion Studio.
 
 ## Google Colab: render 2K / 4K straight to Google Drive
 
-1. Push this repo to GitHub (see the commit / push command below).
-2. Open [`colab/render_on_colab.ipynb`](colab/render_on_colab.ipynb) in Colab.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dpjungrana-code/junggo-vocab-scenes/blob/feat/ep01-hospital-flow/colab/render_on_colab.ipynb)
+
+Repository: <https://github.com/dpjungrana-code/junggo-vocab-scenes>. The notebook's default `REPO_URL` is `https://github.com/dpjungrana-code/junggo-vocab-scenes.git` and its default `BRANCH` is `feat/ep01-hospital-flow`.
+
+1. Make sure your latest commits are pushed to GitHub, because Colab clones the repo from there.
+2. Open the notebook with the **Open In Colab** badge above, or open [`colab/render_on_colab.ipynb`](colab/render_on_colab.ipynb) in Colab yourself.
 3. Choose **Runtime → Change runtime type → GPU** (T4 / L4 / A100; pick High-RAM if it is offered).
 4. Fill in the **① Settings** form:
    - `EPISODE = "ep01_hospital_flow"`
    - `RESOLUTION = "2k"`, or `"4k"` / `"1080p"`
    - `DRIVE_OUTPUT_DIR = "/content/drive/MyDrive/JungGo_Videos/Hospital_Vocabulary"`
-   - `REPO_URL` / `BRANCH`: for a private repo, add a Colab secret named `GITHUB_TOKEN`.
+   - `REPO_URL` / `BRANCH`: the defaults point at the public repo above. A fork or private repo needs its own URL, and a private repo also needs a Colab secret named `GITHUB_TOKEN`.
 5. Choose **Runtime → Run all**. The notebook then:
    1. Mounts Drive and creates the output folder.
    2. Installs FFmpeg, Noto Sans CJK JP, the Chrome libraries and Node 20.
