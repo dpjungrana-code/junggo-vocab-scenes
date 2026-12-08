@@ -22,6 +22,9 @@ export type FlowWord = {
   en: string;
   /** Illustration key, see components/illustrations/FlowIllustrations.tsx */
   scene: string;
+  accentColor?: string;
+  accentSoft?: string;
+  wordSay?: string;
   situation: { jpRuby: string; en: string; say?: string };
   examples: FlowExample[];
 };
@@ -33,7 +36,29 @@ export type FlowChapter = {
   words: FlowWord[];
 };
 
-export type FlowLine = { id?: string; text: string; say?: string };
+export type FlowLine = { id?: string; text: string; say?: string; rate?: string };
+
+export type FlowQuizQuestion = {
+  id: string;
+  promptJpRuby: string;
+  promptEn: string;
+  questionJpRuby: string;
+  questionSay?: string;
+  scene?: string;
+  answerJpRuby: string;
+  answerEn: string;
+  answerLineJpRuby: string;
+  answerLineSay?: string;
+  accentColor?: string;
+  accentSoft?: string;
+};
+
+export type FlowQuiz = {
+  titleJpRuby: string;
+  titleEn: string;
+  intro: FlowLine;
+  questions: FlowQuizQuestion[];
+};
 
 export type FlowEpisode = {
   id: string;
@@ -47,9 +72,11 @@ export type FlowEpisode = {
   narrationRate?: string;
   pitch: string;
   branding: EpisodeBranding;
+  whenLabel?: { jp: string; en: string };
   teaser: { label: string; jpRuby: string; en: string };
   intro: FlowLine[];
   chapters: FlowChapter[];
+  quiz?: FlowQuiz;
   outro: FlowLine[];
 };
 
@@ -61,6 +88,9 @@ export type FlowSegmentKind =
   | 'situation'
   | 'examples_lead'
   | 'example'
+  | 'quiz_intro'
+  | 'quiz_q'
+  | 'quiz_a'
   | 'outro';
 
 export type FlowTimelineSegment = {
@@ -76,6 +106,7 @@ export type FlowTimelineSegment = {
   chapter?: number;
   word?: number;
   example?: number;
+  quizIndex?: number;
 };
 
 export type FlowTimeline = {

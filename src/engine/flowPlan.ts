@@ -1,6 +1,7 @@
 import type {
   FlowChapter,
   FlowEpisode,
+  FlowQuizQuestion,
   FlowTimeline,
   FlowTimelineSegment,
   FlowWord,
@@ -43,11 +44,31 @@ export type ChapterPlan = {
   line: FlowTimelineSegment;
 };
 
+export type QuizQuestionPlan = {
+  index: number;
+  question: FlowQuizQuestion;
+  from: number;
+  durationInFrames: number;
+  questionLine: FlowTimelineSegment;
+  answerLine: FlowTimelineSegment;
+  countdownStart: number;
+  countdownEnd: number;
+};
+
+export type QuizPlan = {
+  from: number;
+  durationInFrames: number;
+  introLine: FlowTimelineSegment;
+  questions: QuizQuestionPlan[];
+  allLines: FlowTimelineSegment[];
+};
+
 export type FlowPlan = {
   totalFrames: number;
   intro: { from: number; durationInFrames: number; lines: FlowTimelineSegment[] };
   chapters: ChapterPlan[];
   words: WordPlan[];
+  quiz?: QuizPlan;
   /** The persistent header spans from the first chapter card until the outro. */
   lessonFrom: number;
   lessonTo: number;
@@ -88,7 +109,10 @@ export function buildFlowPlan(episode: FlowEpisode, timeline: FlowTimeline): Flo
   starts.sort((a, b) => a.at - b.at);
 
   const outroFrom = outroLines[0].startFrame - SCENE_LEAD_FRAMES;
-  const nextStart = (i: number) => (i + 1 < starts.length ? starts[i + 1].at : outroFrom);
+  const quizIntro = segs.find((s) => s.kind === 'quiz_intro');
+  const hasQuiz = Boolean(episode.quiz && quizIntro);
+  const quizFrom = hasQuiz && quizIntro ? quizIntro.startFrame - SCENE_LEAD_FRAMES : outroFrom;
+  const nextStart = (i: number) => (i + 1 < starts.length ? starts[i + 1].at : quizFrom);
 
   const chapters: ChapterPlan[] = [];
   const wordPlans: WordPlan[] = [];
@@ -135,12 +159,48 @@ export function buildFlowPlan(episode: FlowEpisode, timeline: FlowTimeline): Flo
     });
   });
 
+  let quiz: QuizPlan | undefined;
+  if (episode.quiz && quizIntro) {
+    const qCount = episode.quiz.questions.length;
+    const quizQuestions: QuizQuestionPlan[] = episode.quiz.questions.map((question, idx) => {
+      const qLine = one(segs, (s) => s.kind === 'quiz_q' && s.quizIndex === idx, `quiz question #${idx}`);
+      const aLine = one(segs, (s) => s.kind === 'quiz_a' && s.quizIndex === idx, `quiz answer #${idx}`);
+      const nextQLine =
+        idx + 1 < qCount
+          ? one(segs, (s) => s.kind === 'quiz_q' && s.quizIndex === idx + 1, `quiz question #${idx + 1}`)
+          : null;
+      const from = qLine.startFrame - 8;
+      const end = nextQLine ? nextQLine.startFrame - 8 : outroFrom;
+      return {
+        index: idx,
+        question,
+        from,
+        durationInFrames: end - from,
+        questionLine: qLine,
+        answerLine: aLine,
+        countdownStart: qLine.endFrame + 3,
+        countdownEnd: aLine.startFrame - 3,
+      };
+    });
+    const allLines = segs.filter(
+      (s) => s.kind === 'quiz_intro' || s.kind === 'quiz_q' || s.kind === 'quiz_a',
+    );
+    quiz = {
+      from: quizFrom,
+      durationInFrames: outroFrom - quizFrom,
+      introLine: quizIntro,
+      questions: quizQuestions,
+      allLines,
+    };
+  }
+
   const lessonFrom = chapters.length > 0 ? chapters[0].from : outroFrom;
   return {
     totalFrames: timeline.totalFrames,
     intro: { from: 0, durationInFrames: lessonFrom, lines: introLines },
     chapters,
     words: wordPlans,
+    ...(quiz ? { quiz } : {}),
     lessonFrom,
     lessonTo: outroFrom,
     outro: {

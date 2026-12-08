@@ -1,6 +1,6 @@
 import React from 'react';
 import { interpolate, useCurrentFrame } from 'remotion';
-import { FuriganaText } from '../../components/FuriganaText';
+import { FuriganaText, stripRuby } from '../../components/FuriganaText';
 import { UnderlineFlourish } from '../../components/SketchPrimitives';
 import { BRAND } from '../../components/branding/JungGoLogo';
 import { fadeUp, windowOpacity } from '../../components/flow/motion';
@@ -71,6 +71,7 @@ const CuePill: React.FC<{
 type FlowWordSceneProps = {
   plan: WordPlan;
   chapterTitleEn: string;
+  whenLabel?: { jp: string; en: string };
   theme: ThemeSpec;
   bodyFont: string;
   displayFont: string;
@@ -85,6 +86,7 @@ type FlowWordSceneProps = {
 export const FlowWordScene: React.FC<FlowWordSceneProps> = ({
   plan,
   chapterTitleEn,
+  whenLabel = { jp: 'いつ つかう？', en: 'When to use it' },
   theme,
   bodyFont,
   displayFont,
@@ -109,6 +111,13 @@ export const FlowWordScene: React.FC<FlowWordSceneProps> = ({
       abs < (k + 1 < plan.examples.length ? plan.examples[k + 1].start - 4 : sceneEnd),
   );
   const practice = plan.examples.find((ex) => abs >= ex.practiceStart && abs < ex.practiceEnd);
+  const titleLen = stripRuby(word.jpRuby).length;
+  const stageAFontSize = titleLen <= 4 ? 124 : titleLen <= 7 ? 94 : 68;
+  const stageARubySize = titleLen <= 4 ? 40 : titleLen <= 7 ? 31 : 24;
+  const stageAEnSize = word.en.length > 26 ? 42 : 54;
+  const compactStack = titleLen >= 5 || word.en.length > 24;
+  const accentColor = word.accentColor ?? theme.palette.accent;
+  const haloColor = word.accentSoft ?? BRAND.greenSoft;
 
   return (
     <div style={{ position: 'absolute', inset: 0, opacity: sceneOpacity }}>
@@ -144,14 +153,15 @@ export const FlowWordScene: React.FC<FlowWordSceneProps> = ({
               <FuriganaText
                 text={word.jpRuby}
                 theme={theme}
-                fontSize={124}
-                rubySize={40}
+                fontSize={stageAFontSize}
+                rubySize={stageARubySize}
                 fontFamily={displayFont}
               />
             </div>
             <UnderlineFlourish
               width={300}
               theme={theme}
+              color={accentColor}
               startFrame={wordIn + 12 - plan.from}
               seed={700 + plan.index}
             />
@@ -159,9 +169,9 @@ export const FlowWordScene: React.FC<FlowWordSceneProps> = ({
               style={{
                 marginTop: 12,
                 fontFamily: bodyFont,
-                fontSize: 54,
+                fontSize: stageAEnSize,
                 fontWeight: 700,
-                color: theme.palette.accent,
+                color: accentColor,
                 lineHeight: 1.15,
                 ...fadeUp(abs, wordIn + 10),
               }}
@@ -211,7 +221,7 @@ export const FlowWordScene: React.FC<FlowWordSceneProps> = ({
                     marginBottom: 14,
                   }}
                 >
-                  いつ つかう？ · When to use it
+                  {whenLabel.jp} · {whenLabel.en}
                 </div>
                 <FuriganaText
                   text={word.situation.jpRuby}
@@ -258,7 +268,7 @@ export const FlowWordScene: React.FC<FlowWordSceneProps> = ({
                 marginLeft: -300,
                 marginTop: -300,
                 borderRadius: '50%',
-                background: `radial-gradient(circle, ${BRAND.greenSoft} 0%, rgba(228, 241, 232, 0.55) 55%, rgba(228, 241, 232, 0) 72%)`,
+                background: `radial-gradient(circle, ${haloColor} 0%, rgba(228, 241, 232, 0.35) 55%, rgba(228, 241, 232, 0) 72%)`,
               }}
             />
             <div style={{ position: 'relative' }}>
@@ -282,26 +292,28 @@ export const FlowWordScene: React.FC<FlowWordSceneProps> = ({
             style={{
               position: 'absolute',
               left: MARGIN_X,
-              top: STAGE_B_TOP,
+              top: compactStack ? 148 : STAGE_B_TOP,
+              maxWidth: 940,
               display: 'flex',
-              alignItems: 'flex-end',
-              gap: 28,
+              flexDirection: compactStack ? 'column' : 'row',
+              alignItems: compactStack ? 'flex-start' : 'flex-end',
+              gap: compactStack ? 4 : 28,
             }}
           >
             <FuriganaText
               text={word.jpRuby}
               theme={theme}
-              fontSize={66}
-              rubySize={23}
+              fontSize={compactStack ? (titleLen > 8 ? 46 : 54) : 66}
+              rubySize={compactStack ? (titleLen > 8 ? 18 : 20) : 23}
               fontFamily={displayFont}
             />
             <span
               style={{
                 fontFamily: bodyFont,
-                fontSize: 34,
+                fontSize: compactStack ? 27 : 34,
                 fontWeight: 700,
-                color: theme.palette.accent,
-                lineHeight: 1.6,
+                color: accentColor,
+                lineHeight: compactStack ? 1.2 : 1.6,
                 whiteSpace: 'nowrap',
               }}
             >

@@ -128,7 +128,7 @@ export const FlowOutroScene: React.FC<FlowOutroSceneProps> = ({
                 backgroundColor: 'rgba(255, 255, 255, 0.95)',
                 border: `2.5px dashed ${BRAND.green}`,
                 fontFamily: bodyFont,
-                fontSize: 32,
+                fontSize: b.commentPrompt.length > 44 ? 27 : 32,
                 fontWeight: 700,
                 color: theme.palette.ink,
                 whiteSpace: 'nowrap',

@@ -1,0 +1,493 @@
+{
+  "id": "ep02_hospital_departments",
+  "format": "flow",
+  "title": "JungGo Hospital Departments EP02",
+  "outputBaseName": "JungGo_Hospital_Departments_EP02",
+  "theme": "whiteboard",
+  "voice": "ja-JP-KeitaNeural",
+  "rate": "-12%",
+  "narrationRate": "-6%",
+  "pitch": "+0Hz",
+  "branding": {
+    "channelName": "JungGo",
+    "channelTagline": "Learn Japanese",
+    "logo": "images/junggo-logo.jpg",
+    "topicJpRuby": "病院[びょういん]の 診療科[しんりょうか]",
+    "topicEn": "Hospital Departments",
+    "commentPrompt": "How many did you get right? Comment below! (3/3?) 💬",
+    "website": "nihongo.junginfojapan.com"
+  },
+  "whenLabel": {
+    "jp": "いつ いく？",
+    "en": "When to visit"
+  },
+  "teaser": {
+    "label": "Part 3",
+    "jpRuby": "症状[しょうじょう]を つたえる 言葉[ことば]",
+    "en": "How to Explain Your Symptoms to the Doctor"
+  },
+  "pacing": {
+    "leadIn": 0.6,
+    "after": {
+      "intro": 0.45,
+      "chapter": 1.15,
+      "word": 0.8,
+      "repeat": 2.5,
+      "situation": 1.65,
+      "examples_lead": 0.7,
+      "example": 3.3,
+      "quiz_intro": 0.55,
+      "quiz_q": 2.75,
+      "quiz_a": 1.0,
+      "outro": 0.55
+    },
+    "afterIntroBlock": 0.9,
+    "afterWord": 1.4,
+    "tail": 1.5
+  },
+  "intro": [
+    {
+      "text": "こんにちは！"
+    },
+    {
+      "text": "きょうは、 病院[びょういん]の 診療科[しんりょうか]を べんきょうしましょう。"
+    },
+    {
+      "text": "内科[ないか]から 救急[きゅうきゅう]まで、 大切[たいせつ]な 十二[じゅうに]の 言葉[ことば]を しょうかいします。"
+    },
+    {
+      "text": "さいごに ミニクイズも ありますよ。 いっしょに れんしゅうしましょう！"
+    }
+  ],
+  "chapters": [
+    {
+      "titleJpRuby": "基本[きほん]の 科[か]",
+      "titleEn": "General Care",
+      "narration": {
+        "text": "まずは、 よく 行[い]く 基本[きほん]の 診療科[しんりょうか]です。"
+      },
+      "words": [
+        {
+          "id": "naika",
+          "jpRuby": "内科[ないか]",
+          "reading": "ないか",
+          "en": "Internal Medicine",
+          "scene": "dept_naika",
+          "accentColor": "#D9534F",
+          "accentSoft": "#FDE8E4",
+          "situation": {
+            "jpRuby": "熱[ねつ]や かぜ、 おなかが いたくて たいちょうが わるい ときに 行[い]きます。",
+            "en": "Visit here when you have a fever, a cold, or a stomachache."
+          },
+          "examples": [
+            {
+              "jpRuby": "熱[ねつ]が あるので、 内科[ないか]へ 行[い]きます。",
+              "en": "I have a fever, so I'm going to Internal Medicine."
+            },
+            {
+              "jpRuby": "おなかが いたくて、 内科[ないか]で みてもらいました。",
+              "en": "My stomach hurt, so I saw a doctor in Internal Medicine."
+            },
+            {
+              "jpRuby": "内科[ないか]の 受付[うけつけ]は 一階[いっかい]です。",
+              "en": "The Internal Medicine reception is on the first floor."
+            }
+          ]
+        },
+        {
+          "id": "geka",
+          "jpRuby": "外科[げか]",
+          "reading": "げか",
+          "en": "Surgery",
+          "scene": "dept_geka",
+          "accentColor": "#D96B43",
+          "accentSoft": "#FDECE4",
+          "situation": {
+            "jpRuby": "転[ころ]んで けがを した ときや、 きずを ぬう ときに 行[い]きます。",
+            "en": "Visit here for cuts, wounds, or when you need stitches."
+          },
+          "examples": [
+            {
+              "jpRuby": "手[て]を きったので、 外科[げか]に 行[い]きました。",
+              "en": "I cut my hand, so I went to Surgery."
+            },
+            {
+              "jpRuby": "きずが ふかいので、 外科[げか]で ぬってもらいます。",
+              "en": "The cut is deep, so I'll get stitches in Surgery."
+            },
+            {
+              "jpRuby": "あした、 外科[げか]で しょうどくを します。",
+              "en": "Tomorrow, I'll have the wound disinfected in Surgery."
+            }
+          ]
+        },
+        {
+          "id": "seikeigeka",
+          "jpRuby": "整形外科[せいけいげか]",
+          "reading": "せいけいげか",
+          "en": "Orthopedics",
+          "scene": "dept_seikeigeka",
+          "accentColor": "#C97A1A",
+          "accentSoft": "#FEF3DF",
+          "situation": {
+            "jpRuby": "ほねや かんせつ、 こしや ひざが いたい とき、 ねんざの ときに 行[い]きます。",
+            "en": "Visit here for bone or joint pain, back or knee pain, or sprains."
+          },
+          "examples": [
+            {
+              "jpRuby": "足[あし]を ねんざしたので、 整形外科[せいけいげか]へ 行[い]きます。",
+              "en": "I sprained my ankle, so I'm going to Orthopedics."
+            },
+            {
+              "jpRuby": "こしと ひざが いたくて、 整形外科[せいけいげか]に きました。",
+              "en": "My back and knees hurt, so I came to Orthopedics."
+            },
+            {
+              "jpRuby": "整形外科[せいけいげか]で レントゲンを とりました。",
+              "en": "I had an X-ray taken at Orthopedics."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titleJpRuby": "肌[はだ]・歯[は]・目[め]・耳[みみ]",
+      "titleEn": "Skin, Teeth & ENT",
+      "narration": {
+        "text": "つぎは、 はだや 歯[は]、 目[め]、 耳[みみ]と のどの 科[か]です。"
+      },
+      "words": [
+        {
+          "id": "hifuka",
+          "jpRuby": "皮膚科[ひふか]",
+          "reading": "ひふか",
+          "en": "Dermatology",
+          "scene": "dept_hifuka",
+          "accentColor": "#C85A82",
+          "accentSoft": "#FCE8F0",
+          "situation": {
+            "jpRuby": "肌[はだ]が 赤[あか]くなったり、 かゆかったり、 アレルギーが 出[で]た ときに 行[い]きます。",
+            "en": "Visit here when you have a skin rash, itching, or skin allergies."
+          },
+          "examples": [
+            {
+              "jpRuby": "肌[はだ]が かゆいので、 皮膚科[ひふか]へ 行[い]きます。",
+              "en": "My skin is itchy, so I'm going to Dermatology."
+            },
+            {
+              "jpRuby": "皮膚科[ひふか]で ぬりぐすりを もらいました。",
+              "en": "I got an ointment at Dermatology."
+            },
+            {
+              "jpRuby": "くすりの アレルギーが 出[で]て、 皮膚科[ひふか]へ 行[い]きました。",
+              "en": "I had a medicine allergy, so I went to Dermatology."
+            }
+          ]
+        },
+        {
+          "id": "shika",
+          "jpRuby": "歯科[しか]／歯医者[はいしゃ]",
+          "reading": "しか・はいしゃ",
+          "en": "Dentist / Dental Clinic",
+          "scene": "dept_shika",
+          "accentColor": "#2B8A9E",
+          "accentSoft": "#E2F4F8",
+          "wordSay": "つぎの ことばは、 しか、 はいしゃ です。",
+          "situation": {
+            "jpRuby": "歯[は]が いたい ときや、 歯[は]の クリーニングを したい ときに 行[い]きます。",
+            "en": "Visit here when you have a toothache or want a dental cleaning."
+          },
+          "examples": [
+            {
+              "jpRuby": "歯[は]が いたいので、 歯医者[はいしゃ]を 予約[よやく]しました。",
+              "en": "My tooth hurts, so I booked an appointment at the dentist."
+            },
+            {
+              "jpRuby": "駅[えき]の 近[ちか]くに 歯科[しか]が あります。",
+              "en": "There is a dental clinic near the station."
+            },
+            {
+              "jpRuby": "半年に 一回[いっかい]、 歯[は]の クリーニングに 行[い]きます。",
+              "en": "I go for a dental cleaning once every six months.",
+              "say": "はんとしに いっかい、 はの クリーニングに いきます。"
+            }
+          ]
+        },
+        {
+          "id": "ganka",
+          "jpRuby": "眼科[がんか]",
+          "reading": "がんか",
+          "en": "Eye Clinic",
+          "scene": "dept_ganka",
+          "accentColor": "#3A6CC6",
+          "accentSoft": "#E5EEFC",
+          "situation": {
+            "jpRuby": "目[め]が いたい ときや、 赤[あか]くて かゆい ときに 行[い]きます。",
+            "en": "Visit here when your eyes hurt, look red, or feel itchy."
+          },
+          "examples": [
+            {
+              "jpRuby": "目[め]が 赤[あか]くて かゆいので、 眼科[がんか]へ 行[い]きます。",
+              "en": "My eyes are red and itchy, so I'm going to the eye clinic."
+            },
+            {
+              "jpRuby": "眼科[がんか]で 目薬[めぐすり]を もらいました。",
+              "en": "I got eye drops at the eye clinic."
+            },
+            {
+              "jpRuby": "コンタクトを 作[つく]る ために、 眼科[がんか]へ 行[い]きました。",
+              "en": "I went to the eye clinic to get contact lenses."
+            }
+          ]
+        },
+        {
+          "id": "jibika",
+          "jpRuby": "耳鼻科[じびか]",
+          "reading": "じびか",
+          "en": "ENT (Ear, Nose & Throat)",
+          "scene": "dept_jibika",
+          "accentColor": "#6B5BB8",
+          "accentSoft": "#ECE9FA",
+          "situation": {
+            "jpRuby": "耳[みみ]や はな、 のどが いたい ときや、 花粉症[かふんしょう]の ときに 行[い]きます。",
+            "en": "Visit here for ear, nose, or throat pain, or hay fever."
+          },
+          "examples": [
+            {
+              "jpRuby": "のどが いたいので、 耳鼻科[じびか]で みてもらいます。",
+              "en": "My throat hurts, so I'll get checked at the ENT clinic."
+            },
+            {
+              "jpRuby": "春[はる]は 花粉症[かふんしょう]で 耳鼻科[じびか]が こみます。",
+              "en": "In spring, ENT clinics get crowded due to hay fever."
+            },
+            {
+              "jpRuby": "耳[みみ]が きこえにくいので、 耳鼻科[じびか]へ 行[い]きます。",
+              "en": "My ear feels muffled, so I'm going to the ENT clinic."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titleJpRuby": "家族[かぞく]と 心[こころ]",
+      "titleEn": "Family & Mind",
+      "narration": {
+        "text": "つぎは、 子どもや 女性[じょせい]、 心[こころ]の ケアの 科[か]です。"
+      },
+      "words": [
+        {
+          "id": "shonika",
+          "jpRuby": "小児科[しょうにか]",
+          "reading": "しょうにか",
+          "en": "Pediatrics",
+          "scene": "dept_shonika",
+          "accentColor": "#4E944F",
+          "accentSoft": "#E7F4E4",
+          "situation": {
+            "jpRuby": "小[ちい]さい 子どもが びょうきに なった ときに 行[い]きます。",
+            "en": "Visit here when a small child gets sick."
+          },
+          "examples": [
+            {
+              "jpRuby": "子どもが 熱[ねつ]を 出[だ]したので、 小児科[しょうにか]へ 行[い]きます。",
+              "en": "My child has a fever, so we're going to Pediatrics."
+            },
+            {
+              "jpRuby": "この 小児科[しょうにか]の 先生[せんせい]は とても やさしいです。",
+              "en": "The doctor at this pediatrics clinic is very kind."
+            },
+            {
+              "jpRuby": "小児科[しょうにか]で よぼうせっしゅを うけました。",
+              "en": "My child got a vaccination at Pediatrics."
+            }
+          ]
+        },
+        {
+          "id": "sanfujinka",
+          "jpRuby": "産婦人科[さんふじんか]",
+          "reading": "さんふじんか",
+          "en": "OB/GYN",
+          "scene": "dept_sanfujinka",
+          "accentColor": "#B85A9C",
+          "accentSoft": "#F9E8F4",
+          "situation": {
+            "jpRuby": "女性[じょせい]の からだの しんぱいや、 妊娠[にんしん]した ときに 行[い]きます。",
+            "en": "Visit here for women's health concerns or during pregnancy."
+          },
+          "examples": [
+            {
+              "jpRuby": "産婦人科[さんふじんか]は 予約[よやく]が ひつようですか。",
+              "en": "Do I need an appointment for OB/GYN?"
+            },
+            {
+              "jpRuby": "月[つき]に 一回[いっかい]、 産婦人科[さんふじんか]へ 検診[けんしん]に 行[い]きます。",
+              "en": "I go to OB/GYN once a month for a checkup."
+            }
+          ]
+        },
+        {
+          "id": "shinryonaika",
+          "jpRuby": "心療内科[しんりょうないか]",
+          "reading": "しんりょうないか",
+          "en": "Psychosomatic Clinic",
+          "scene": "dept_shinryonaika",
+          "accentColor": "#5E6BA8",
+          "accentSoft": "#EAEDF8",
+          "situation": {
+            "jpRuby": "強[つよ]い ストレスが あって、 夜[よる] よく ねむれない ときに 行[い]きます。",
+            "en": "Visit here when you have heavy stress or trouble sleeping at night."
+          },
+          "examples": [
+            {
+              "jpRuby": "さいきん ねむれないので、 心療内科[しんりょうないか]に そうだんしました。",
+              "en": "I couldn't sleep lately, so I consulted a psychosomatic clinic."
+            },
+            {
+              "jpRuby": "ストレスが つらい ときは、 心療内科[しんりょうないか]へ 行[い]っても いいです。",
+              "en": "When stress feels too heavy, it's okay to visit a psychosomatic clinic."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titleJpRuby": "救急[きゅうきゅう]・病院[びょういん]",
+      "titleEn": "Emergency & Guide",
+      "narration": {
+        "text": "さいごは、 いざという ときの 救急[きゅうきゅう]と 病院[びょういん]の ルールです。"
+      },
+      "words": [
+        {
+          "id": "kyukyu",
+          "jpRuby": "救急[きゅうきゅう]",
+          "reading": "きゅうきゅう",
+          "en": "Emergency",
+          "scene": "dept_kyukyu",
+          "accentColor": "#D63B3B",
+          "accentSoft": "#FDE4E4",
+          "situation": {
+            "jpRuby": "きゅうに ひどく 悪[わる]く なった ときに 使[つか]います。 救急車[きゅうきゅうしゃ]は 119番[ばん]です。",
+            "en": "For sudden serious emergencies. Dial 119 for an ambulance in Japan.",
+            "say": "きゅうに ひどく わるく なった ときに つかいます。 きゅうきゅうしゃは ひゃくじゅうきゅうばん です。"
+          },
+          "examples": [
+            {
+              "jpRuby": "きゅうに 倒[たお]れたので、 119番[ばん]に 電話[でんわ]しました。",
+              "en": "They suddenly collapsed, so I called 119.",
+              "say": "きゅうに たおれたので、 ひゃくじゅうきゅうばん に でんわしました。"
+            },
+            {
+              "jpRuby": "夜[よる]おそくに 救急[きゅうきゅう]病院[びょういん]へ 行[い]きました。",
+              "en": "I went to the emergency hospital late at night."
+            },
+            {
+              "jpRuby": "救急[きゅうきゅう]の ときは、 保険証[ほけんしょう]を わすれずに 持[も]って いきます。",
+              "en": "In an emergency, remember to bring your health insurance card."
+            }
+          ]
+        },
+        {
+          "id": "clinic_vs_hospital",
+          "jpRuby": "クリニック vs 総合病院[そうごうびょういん]",
+          "reading": "くりにっく・そうごうびょういん",
+          "en": "Local Clinic vs General Hospital",
+          "scene": "dept_clinic_vs_hospital",
+          "accentColor": "#2F7A50",
+          "accentSoft": "#E4F1E8",
+          "wordSay": "さいごの ことばは、 クリニック と そうごうびょういん です。",
+          "situation": {
+            "jpRuby": "日本[にほん]では まず 近[ちか]くの クリニックへ 行[い]きます。 必要[ひつよう]なら 紹介状[しょうかいじょう]を もらいます。",
+            "en": "In Japan, visit a local clinic first. If a large hospital is needed, get a referral letter (紹介状)."
+          },
+          "examples": [
+            {
+              "jpRuby": "まず、 近[ちか]くの クリニックで みてもらいます。",
+              "en": "First, I'll get checked at a nearby local clinic."
+            },
+            {
+              "jpRuby": "紹介状[しょうかいじょう]が あると、 総合病院[そうごうびょういん]へ スムーズに 行[い]けます。",
+              "en": "With a referral letter, you can visit a general hospital smoothly."
+            },
+            {
+              "jpRuby": "紹介状[しょうかいじょう]が ないと、 お金[かね]が 高[たか]く なる ことが あります。",
+              "en": "Without a referral letter, large hospitals may charge an extra fee."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": {
+    "titleJpRuby": "ミニクイズ",
+    "titleEn": "Hospital Departments Mini Quiz",
+    "intro": {
+      "text": "ここで ミニクイズです！ 三[みっ]つの しつもんに こたえてみましょう。",
+      "say": "ここで ミニクイズです！ みっつの しつもんに こたえてみましょう。"
+    },
+    "questions": [
+      {
+        "id": "q1_dental",
+        "promptJpRuby": "歯[は]が 痛[いた]いとき",
+        "promptEn": "When your tooth hurts",
+        "questionJpRuby": "第一問[だいいちもん]。 歯[は]が 痛[いた]いとき、 何科[なにか]へ 行[い]きますか？",
+        "answerJpRuby": "歯科[しか]／歯医者[はいしゃ]",
+        "answerEn": "Dentist / Dental Clinic",
+        "answerLineJpRuby": "せいかいは、 歯科[しか]・歯医者[はいしゃ]です！",
+        "answerLineSay": "せいかいは、 しか、 はいしゃ です！",
+        "accentColor": "#2B8A9E",
+        "accentSoft": "#E2F4F8"
+      },
+      {
+        "id": "q2_eye",
+        "promptJpRuby": "目[め]が 赤[あか]くて かゆいとき",
+        "promptEn": "When your eyes are red and itchy",
+        "questionJpRuby": "第二問[だいにもん]。 目[め]が 赤[あか]くて かゆいとき、 何科[なにか]へ 行[い]きますか？",
+        "answerJpRuby": "眼科[がんか]",
+        "answerEn": "Eye Clinic",
+        "answerLineJpRuby": "せいかいは、 眼科[がんか]です！",
+        "accentColor": "#3A6CC6",
+        "accentSoft": "#E5EEFC"
+      },
+      {
+        "id": "q3_skin",
+        "promptJpRuby": "肌[はだ]が かゆいとき",
+        "promptEn": "When your skin is itchy / has a rash",
+        "questionJpRuby": "第三問[だいさんもん]。 肌[はだ]が かゆいとき、 何科[なにか]へ 行[い]きますか？",
+        "answerJpRuby": "皮膚科[ひふか]",
+        "answerEn": "Dermatology",
+        "answerLineJpRuby": "せいかいは、 皮膚科[ひふか]です！",
+        "accentColor": "#C85A82",
+        "accentSoft": "#FCE8F0"
+      }
+    ]
+  },
+  "outro": [
+    {
+      "id": "thanks",
+      "text": "おつかれさまでした！",
+      "rate": "+4%"
+    },
+    {
+      "id": "recap",
+      "text": "クイズは 何問[なんもん] せいかいできましたか？",
+      "rate": "+4%"
+    },
+    {
+      "id": "cta",
+      "text": "よかったら、 チャンネル登録[とうろく]と 高評価[こうひょうか]、 クイズの 結果[けっか]も コメントで 教[おし]えてくださいね！",
+      "rate": "+4%"
+    },
+    {
+      "id": "teaser",
+      "text": "つぎの パート3では、 お医者[いしゃ]さんに 症状[しょうじょう]を つたえる 言葉[ことば]を べんきょうします。",
+      "say": "つぎの パートスリーでは、 おいしゃさんに しょうじょうを つたえる ことばを べんきょうします。",
+      "rate": "+4%"
+    },
+    {
+      "id": "bye",
+      "text": "また 次[つぎ]の 動画[どうが]で 会[あ]いましょう！",
+      "rate": "+4%"
+    }
+  ]
+}

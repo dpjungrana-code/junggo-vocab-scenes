@@ -18,6 +18,7 @@ const flag = (name, fallback) => {
 const episodeId = args.find((a) => !a.startsWith('--') && !/^\d+$/.test(a) && !['2k', '4k', '1080p'].includes(a)) ?? 'ep01_hospital_flow';
 const res = flag('--res', '2k');
 const wordNo = Number(flag('--word', '1'));
+const examplesWordArg = flag('--examples-word', String(wordNo));
 const extra = args.includes('--extra');
 const compId = episodeId.replace(/_/g, '-');
 const epShort = episodeId.split('_')[0];
@@ -32,19 +33,26 @@ const find = (pred, what) => {
   return s;
 };
 const w = wordNo - 1;
+const longest = (kind) =>
+  segs.filter((s) => s.kind === kind).sort((a, b) => b.text.length - a.text.length)[0];
+const exWordIdx =
+  examplesWordArg === 'longest' ? longest('example').word : Number(examplesWordArg) - 1;
 const situation = find((s) => s.kind === 'situation' && s.word === w, `situation for word ${wordNo}`);
-const examples = segs.filter((s) => s.kind === 'example' && s.word === w);
+const examples = segs.filter((s) => s.kind === 'example' && s.word === exWordIdx);
 const introLines = segs.filter((s) => s.kind === 'intro');
+const quizQ1 = segs.find((s) => s.kind === 'quiz_q' && s.quizIndex === 0);
+const quizA1 = segs.find((s) => s.kind === 'quiz_a' && s.quizIndex === 0);
 const teaser = find((s) => s.kind === 'outro' && s.key === 'teaser', 'outro teaser');
 
 const stills = [
   // Topic + flow preview + subtitle
-  { name: `${epShort}_intro_${res}`, frame: introLines[2].endFrame - 6 },
+  { name: `${epShort}_intro_${res}`, frame: introLines[Math.min(2, introLines.length - 1)].endFrame - 6 },
   // Stage 1 + 2: word, meaning, illustration and the "when to use it" card
   { name: `${epShort}_word_stage_${res}`, frame: situation.endFrame - 8 },
   // Stage 3: all examples shown, last one active, speaking-practice cue visible
   { name: `${epShort}_examples_stage_${res}`, frame: examples[examples.length - 1].endFrame + 30 },
-  // CTA pills + Part 2 teaser + two-line subtitle
+  ...(quizA1 ? [{ name: `${epShort}_quiz_${res}`, frame: quizA1.startFrame + 16 }] : []),
+  // CTA pills + teaser + two-line subtitle
   { name: `${epShort}_outro_${res}`, frame: teaser.endFrame - 10 },
 ];
 
@@ -52,16 +60,19 @@ if (extra) {
   const repeat = find((s) => s.kind === 'repeat' && s.word === w, 'repeat line');
   const ch = segs.filter((s) => s.kind === 'chapter');
   // Longest situation and example texts across the episode (worst case for wrapping)
-  const longest = (kind) =>
-    segs.filter((s) => s.kind === kind).sort((a, b) => b.text.length - a.text.length)[0];
   const longSit = longest('situation');
   const longEx = longest('example');
   const lastExOfLongEx = segs.filter((s) => s.kind === 'example' && s.word === longEx.word).pop();
+  const word12Sit = segs.find((s) => s.kind === 'situation' && s.word === 11);
   stills.push(
     { name: `qa_repeat_cue_${res}`, frame: repeat.endFrame + 25 },
-    { name: `qa_chapter_${res}`, frame: ch[2].endFrame },
+    { name: `qa_chapter_${res}`, frame: ch[Math.min(2, ch.length - 1)].endFrame },
     { name: `qa_longest_situation_${res}`, frame: longSit.endFrame - 8 },
     { name: `qa_longest_example_${res}`, frame: lastExOfLongEx.endFrame + 30 },
+    ...(quizQ1 && quizA1
+      ? [{ name: `qa_quiz_countdown_${res}`, frame: Math.round((quizQ1.endFrame + quizA1.startFrame) / 2) }]
+      : []),
+    ...(word12Sit ? [{ name: `qa_word12_${res}`, frame: word12Sit.endFrame - 8 }] : []),
   );
 }
 
@@ -69,7 +80,7 @@ const bundleDir = path.join(ROOT, '.cache', 'bundle');
 console.log('Bundling once...');
 const b = spawnSync('npx', ['remotion', 'bundle', 'src/index.ts', `--out-dir=${bundleDir}`], {
   cwd: ROOT,
-  stdio: 'inherit',
+  stdio: ['ignore', 'inherit', 'inherit'],
 });
 if (b.status !== 0) process.exit(b.status ?? 1);
 

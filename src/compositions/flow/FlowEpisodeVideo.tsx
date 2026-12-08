@@ -17,6 +17,7 @@ import { FlowChapterScene } from './FlowChapterScene';
 import { FlowIntroScene } from './FlowIntroScene';
 import { FlowOutroScene } from './FlowOutroScene';
 import { FlowWordScene } from './FlowWordScene';
+import { MiniQuizScene } from './MiniQuizScene';
 
 export type FlowEpisodeVideoProps = {
   episode: FlowEpisode;
@@ -98,6 +99,7 @@ export const FlowEpisodeVideo: React.FC<FlowEpisodeVideoProps> = ({ episode, tim
                 <FlowWordScene
                   plan={s.w}
                   chapterTitleEn={episode.chapters[s.w.chapterIndex].titleEn}
+                  whenLabel={episode.whenLabel}
                   theme={theme}
                   bodyFont={bodyFont}
                   displayFont={displayFont}
@@ -105,6 +107,17 @@ export const FlowEpisodeVideo: React.FC<FlowEpisodeVideoProps> = ({ episode, tim
               </Sequence>
             ),
           )}
+          {plan.quiz && episode.quiz ? (
+            <Sequence name="Mini Quiz" from={plan.quiz.from} durationInFrames={plan.quiz.durationInFrames}>
+              <MiniQuizScene
+                quiz={episode.quiz}
+                plan={plan.quiz}
+                theme={theme}
+                bodyFont={bodyFont}
+                displayFont={displayFont}
+              />
+            </Sequence>
+          ) : null}
           <Sequence name="Outro" from={plan.outro.from} durationInFrames={plan.outro.durationInFrames}>
             <FlowOutroScene
               episode={episode}

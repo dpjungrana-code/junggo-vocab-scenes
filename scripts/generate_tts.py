@@ -76,7 +76,7 @@ def flatten_flow_episode(episode: dict) -> list[dict]:
             tag = f"w{w_idx + 1:02d}"
             ordinal = ORDINALS["first" if w_idx == 0 else "last" if w_idx == total_words - 1 else "next"]
             meta = {"chapter": c_idx, "word": w_idx}
-            segs.append(line(f"{tag}_word", "word", f"{ordinal}「{word['jpRuby']}」です。", None, narr_rate, **meta))
+            segs.append(line(f"{tag}_word", "word", f"{ordinal}「{word['jpRuby']}」です。", word.get("wordSay"), narr_rate, **meta))
             segs.append(line(f"{tag}_repeat", "repeat", f"{word['jpRuby']}。", f"{word['reading']}。", lesson_rate, **meta))
             sit = word["situation"]
             segs.append(line(f"{tag}_situation", "situation", sit["jpRuby"], sit.get("say"), lesson_rate, **meta))
@@ -87,6 +87,36 @@ def flatten_flow_episode(episode: dict) -> list[dict]:
                 )
             segs[-1]["pauseAfter"] += float(pacing.get("afterWord", 0.0))
             w_idx += 1
+
+    quiz = episode.get("quiz")
+    if quiz:
+        qi = quiz["intro"]
+        segs.append(
+            line("quiz_intro", "quiz_intro", qi["text"], qi.get("say"), qi.get("rate", narr_rate), key="quiz_intro")
+        )
+        for q_idx, q in enumerate(quiz.get("questions", [])):
+            q_rate = q.get("rate", lesson_rate)
+            a_rate = q.get("rate", narr_rate)
+            segs.append(
+                line(
+                    f"quiz_q{q_idx + 1}",
+                    "quiz_q",
+                    q["questionJpRuby"],
+                    q.get("questionSay"),
+                    q_rate,
+                    quizIndex=q_idx,
+                )
+            )
+            segs.append(
+                line(
+                    f"quiz_a{q_idx + 1}",
+                    "quiz_a",
+                    q["answerLineJpRuby"],
+                    q.get("answerLineSay"),
+                    a_rate,
+                    quizIndex=q_idx,
+                )
+            )
 
     for ln in episode.get("outro", []):
         segs.append(line(f"outro_{ln['id']}", "outro", ln["text"], ln.get("say"), ln.get("rate", narr_rate), key=ln["id"]))
@@ -337,7 +367,7 @@ def build_episode_audio(episode_path: Path, timeline_out: Path | None = None) ->
             "startFrame": int(round(start_sec * FPS)),
             "endFrame": int(round(end_sec * FPS)),
         }
-        for meta_key in ("kind", "key", "chapter", "word", "example"):
+        for meta_key in ("kind", "key", "chapter", "word", "example", "quizIndex"):
             if meta_key in seg:
                 entry[meta_key] = seg[meta_key]
         timeline_segments.append(entry)
