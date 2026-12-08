@@ -4,6 +4,8 @@ import ep01EpisodeJson from '../data/ep01_hospital_flow.json';
 import ep01TimelineJson from '../data/ep01_hospital_flow.timeline.json';
 import ep02EpisodeJson from '../data/ep02_hospital_departments.json';
 import ep02TimelineJson from '../data/ep02_hospital_departments.timeline.json';
+import ep03EpisodeJson from '../data/ep03_hospital_symptoms.json';
+import ep03TimelineJson from '../data/ep03_hospital_symptoms.timeline.json';
 import hospitalNetsuBrandedEpisodeJson from '../data/episodes/hospital_netsu_branded.json';
 import hospitalNetsuEpisodeJson from '../data/episodes/hospital_netsu.json';
 import hospitalNetsuBrandedTimelineJson from '../data/hospital_netsu_branded.timeline.json';
@@ -23,6 +25,8 @@ const ep01Episode = ep01EpisodeJson as FlowEpisode;
 const ep01Timeline = ep01TimelineJson as FlowTimeline;
 const ep02Episode = ep02EpisodeJson as FlowEpisode;
 const ep02Timeline = ep02TimelineJson as FlowTimeline;
+const ep03Episode = ep03EpisodeJson as FlowEpisode;
+const ep03Timeline = ep03TimelineJson as FlowTimeline;
 const hospitalNetsuBrandedEpisode = hospitalNetsuBrandedEpisodeJson as EpisodeData;
 const hospitalNetsuBrandedTimeline = hospitalNetsuBrandedTimelineJson as EpisodeTimeline;
 
@@ -56,6 +60,21 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           episode: ep02Episode,
           timeline: ep02Timeline,
+          resolution: '2k' as const,
+        }}
+      />
+      {/* EP03 · 8-minute hospital symptoms + mini quiz */}
+      <Composition
+        id="ep03-hospital-symptoms"
+        component={FlowEpisodeVideo}
+        durationInFrames={ep03Timeline.totalFrames}
+        fps={30}
+        width={2560}
+        height={1440}
+        calculateMetadata={calculateFlowMetadata}
+        defaultProps={{
+          episode: ep03Episode,
+          timeline: ep03Timeline,
           resolution: '2k' as const,
         }}
       />

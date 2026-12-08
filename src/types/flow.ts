@@ -56,6 +56,9 @@ export type FlowQuizQuestion = {
 export type FlowQuiz = {
   titleJpRuby: string;
   titleEn: string;
+  questionHeaderJpRuby?: string;
+  thinkPromptEn?: string;
+  waitingPrompt?: string;
   intro: FlowLine;
   questions: FlowQuizQuestion[];
 };
@@ -73,7 +76,7 @@ export type FlowEpisode = {
   pitch: string;
   branding: EpisodeBranding;
   whenLabel?: { jp: string; en: string };
-  teaser: { label: string; jpRuby: string; en: string };
+  teaser: { label: string; badgeText?: string; jpRuby: string; en: string };
   intro: FlowLine[];
   chapters: FlowChapter[];
   quiz?: FlowQuiz;

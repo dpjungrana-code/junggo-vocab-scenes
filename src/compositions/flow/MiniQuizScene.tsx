@@ -1,9 +1,10 @@
 import React from 'react';
 import { Easing, interpolate, useCurrentFrame } from 'remotion';
-import { FuriganaText } from '../../components/FuriganaText';
+import { FuriganaText, stripRuby } from '../../components/FuriganaText';
 import { BRAND } from '../../components/branding/JungGoLogo';
 import { FlowSubtitle } from '../../components/flow/FlowSubtitle';
 import { fadeUp } from '../../components/flow/motion';
+import { FlowIllustration } from '../../components/illustrations/FlowIllustrations';
 import type { QuizPlan } from '../../engine/flowPlan';
 import type { ThemeSpec } from '../../themes/types';
 import type { FlowQuiz } from '../../types/flow';
@@ -72,6 +73,12 @@ export const MiniQuizScene: React.FC<MiniQuizSceneProps> = ({
       });
     }
   }
+
+  const questionHeaderJpRuby = quiz.questionHeaderJpRuby ?? '何科[なにか]へ 行[い]きますか？';
+  const thinkPromptEn = quiz.thinkPromptEn ?? 'Which department?';
+  const waitingPrompt = quiz.waitingPrompt ?? '何科に いきますか？ · Which department should you visit?';
+  const currentPromptLen = currentQ ? stripRuby(currentQ.question.promptJpRuby).length : 0;
+  const currentAnswerLen = currentQ ? stripRuby(currentQ.question.answerJpRuby).length : 0;
 
   return (
     <div style={{ position: 'absolute', inset: 0, opacity: sceneOpacity }}>
@@ -238,61 +245,147 @@ export const MiniQuizScene: React.FC<MiniQuizSceneProps> = ({
             }}
           >
             {/* Question prompt */}
-            <div
-              style={{
-                width: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                textAlign: 'center',
-              }}
-            >
+            {currentQ.question.scene ? (
               <div
                 style={{
+                  width: '100%',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 10,
-                  fontFamily: bodyFont,
-                  fontSize: 25,
-                  fontWeight: 700,
-                  color: BRAND.greenDeep,
+                  justifyContent: 'center',
+                  gap: 44,
                 }}
               >
-                <span>Q{currentQ.index + 1} ·</span>
-                <FuriganaText
-                  text="何科[なにか]へ 行[い]きますか？"
-                  theme={theme}
-                  fontSize={26}
-                  rubySize={12}
-                  fontFamily={displayFont}
-                  color={BRAND.greenDeep}
-                  rubyColor={BRAND.green}
-                />
+                <div
+                  style={{
+                    width: 240,
+                    height: 196,
+                    borderRadius: 22,
+                    backgroundColor: currentQ.question.accentSoft ?? BRAND.greenSoft,
+                    border: `2px solid ${theme.palette.frameBorder}`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: 10,
+                    flexShrink: 0,
+                  }}
+                >
+                  <FlowIllustration
+                    scene={currentQ.question.scene}
+                    theme={theme}
+                    startFrame={-10000}
+                    fontFamily={bodyFont}
+                    width={220}
+                  />
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'flex-start',
+                    textAlign: 'left',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      fontFamily: bodyFont,
+                      fontSize: 25,
+                      fontWeight: 700,
+                      color: BRAND.greenDeep,
+                    }}
+                  >
+                    <span>Q{currentQ.index + 1} ·</span>
+                    <FuriganaText
+                      text={questionHeaderJpRuby}
+                      theme={theme}
+                      fontSize={26}
+                      rubySize={12}
+                      fontFamily={displayFont}
+                      color={BRAND.greenDeep}
+                      rubyColor={BRAND.green}
+                    />
+                  </div>
+                  <div style={{ marginTop: 14 }}>
+                    <FuriganaText
+                      text={currentQ.question.promptJpRuby}
+                      theme={theme}
+                      fontSize={currentPromptLen > 10 ? 54 : 66}
+                      rubySize={22}
+                      fontFamily={displayFont}
+                    />
+                  </div>
+                  <div
+                    style={{
+                      marginTop: 8,
+                      fontFamily: bodyFont,
+                      fontSize: 28,
+                      fontWeight: 600,
+                      color: theme.palette.inkMuted,
+                    }}
+                  >
+                    {currentQ.question.promptEn}
+                  </div>
+                </div>
               </div>
-
-              <div style={{ marginTop: 18 }}>
-                <FuriganaText
-                  text={currentQ.question.promptJpRuby}
-                  theme={theme}
-                  fontSize={70}
-                  rubySize={24}
-                  fontFamily={displayFont}
-                  justify="center"
-                />
-              </div>
-
+            ) : (
               <div
                 style={{
-                  marginTop: 10,
-                  fontFamily: bodyFont,
-                  fontSize: 30,
-                  fontWeight: 600,
-                  color: theme.palette.inkMuted,
+                  width: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  textAlign: 'center',
                 }}
               >
-                {currentQ.question.promptEn}
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 10,
+                    fontFamily: bodyFont,
+                    fontSize: 25,
+                    fontWeight: 700,
+                    color: BRAND.greenDeep,
+                  }}
+                >
+                  <span>Q{currentQ.index + 1} ·</span>
+                  <FuriganaText
+                    text={questionHeaderJpRuby}
+                    theme={theme}
+                    fontSize={26}
+                    rubySize={12}
+                    fontFamily={displayFont}
+                    color={BRAND.greenDeep}
+                    rubyColor={BRAND.green}
+                  />
+                </div>
+
+                <div style={{ marginTop: 18 }}>
+                  <FuriganaText
+                    text={currentQ.question.promptJpRuby}
+                    theme={theme}
+                    fontSize={70}
+                    rubySize={24}
+                    fontFamily={displayFont}
+                    justify="center"
+                  />
+                </div>
+
+                <div
+                  style={{
+                    marginTop: 10,
+                    fontFamily: bodyFont,
+                    fontSize: 30,
+                    fontWeight: 600,
+                    color: theme.palette.inkMuted,
+                  }}
+                >
+                  {currentQ.question.promptEn}
+                </div>
               </div>
-            </div>
+            )}
 
             <div
               style={{
@@ -381,7 +474,7 @@ export const MiniQuizScene: React.FC<MiniQuizSceneProps> = ({
                         color: theme.palette.inkMuted,
                       }}
                     >
-                      Which department?
+                      {thinkPromptEn}
                     </div>
                   </div>
                 </div>
@@ -438,8 +531,8 @@ export const MiniQuizScene: React.FC<MiniQuizSceneProps> = ({
                       <FuriganaText
                         text={currentQ.question.answerJpRuby}
                         theme={theme}
-                        fontSize={64}
-                        rubySize={22}
+                        fontSize={currentAnswerLen >= 10 ? 48 : 64}
+                        rubySize={currentAnswerLen >= 10 ? 17 : 22}
                         fontFamily={displayFont}
                       />
                     </div>
@@ -448,7 +541,7 @@ export const MiniQuizScene: React.FC<MiniQuizSceneProps> = ({
                   <div
                     style={{
                       fontFamily: bodyFont,
-                      fontSize: 32,
+                      fontSize: currentAnswerLen >= 10 ? 26 : 32,
                       fontWeight: 700,
                       color: currentQ.question.accentColor ?? BRAND.greenDeep,
                       textAlign: 'right',
@@ -468,7 +561,7 @@ export const MiniQuizScene: React.FC<MiniQuizSceneProps> = ({
                     color: theme.palette.inkMuted,
                   }}
                 >
-                  何科に いきますか？ · Which department should you visit?
+                  {waitingPrompt}
                 </div>
               )}
             </div>

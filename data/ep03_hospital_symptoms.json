@@ -1,0 +1,490 @@
+{
+  "id": "ep03_hospital_symptoms",
+  "format": "flow",
+  "title": "JungGo Hospital Symptoms EP03",
+  "outputBaseName": "JungGo_Hospital_Symptoms_EP03",
+  "theme": "whiteboard",
+  "voice": "ja-JP-KeitaNeural",
+  "rate": "-12%",
+  "narrationRate": "-6%",
+  "pitch": "+0Hz",
+  "branding": {
+    "channelName": "JungGo",
+    "channelTagline": "Learn Japanese",
+    "logo": "images/junggo-logo.jpg",
+    "topicJpRuby": "症状[しょうじょう]を 伝[つた]える 言葉[ことば]",
+    "topicEn": "Hospital Symptoms",
+    "commentPrompt": "Quiz score (3/3?) & next topic: コンビニ or 市役所? 💬",
+    "website": "nihongo.junginfojapan.com"
+  },
+  "whenLabel": {
+    "jp": "どう つたえる？",
+    "en": "How to tell the doctor"
+  },
+  "teaser": {
+    "badgeText": "病院シリーズ 全3回 完了！ · Series Complete",
+    "label": "Series Finale",
+    "jpRuby": "つぎは コンビニ？ 市役所[しやくしょ]？",
+    "en": "Vote in the comments: Convenience Store or City Hall!"
+  },
+  "pacing": {
+    "leadIn": 0.6,
+    "after": {
+      "intro": 0.45,
+      "chapter": 1.1,
+      "word": 0.75,
+      "repeat": 2.5,
+      "situation": 1.8,
+      "examples_lead": 0.7,
+      "example": 3.6,
+      "quiz_intro": 0.5,
+      "quiz_q": 2.65,
+      "quiz_a": 0.95,
+      "outro": 0.55
+    },
+    "afterIntroBlock": 0.9,
+    "afterWord": 1.45,
+    "tail": 1.5
+  },
+  "intro": [
+    {
+      "text": "こんにちは！"
+    },
+    {
+      "text": "パート3では、 病院[びょういん]で 症状[しょうじょう]を 伝[つた]える 言葉[ことば]を べんきょうしましょう。"
+    },
+    {
+      "text": "痛[いた]みや かぜ、 アレルギーまで、 たいせつな 十二[じゅうに]の 症状[しょうじょう]を しょうかいします。"
+    },
+    {
+      "text": "さいごに ミニクイズも ありますよ。 いっしょに れんしゅうしましょう！"
+    }
+  ],
+  "chapters": [
+    {
+      "titleJpRuby": "痛[いた]み",
+      "titleEn": "Pain",
+      "narration": {
+        "text": "まずは、 からだの どこが 痛[いた]いか 伝[つた]える 言葉[ことば]です。"
+      },
+      "words": [
+        {
+          "id": "atama_ga_itai",
+          "jpRuby": "頭[あたま]が 痛[いた]い",
+          "reading": "あたまが いたい",
+          "en": "Headache",
+          "scene": "sym_headache",
+          "accentColor": "#D9534F",
+          "accentSoft": "#FDE8E4",
+          "situation": {
+            "jpRuby": "頭[あたま]が ズキズキ 痛[いた]い ときに、 お医者[いしゃ]さんに 伝[つた]えます。",
+            "en": "Tell the doctor this when your head hurts or throbs."
+          },
+          "examples": [
+            {
+              "jpRuby": "きのうから 頭[あたま]が 痛[いた]いです。",
+              "en": "I have had a headache since yesterday."
+            },
+            {
+              "jpRuby": "けさから 頭[あたま]が すこし 痛[いた]いです。",
+              "en": "My head has been hurting a little since this morning."
+            },
+            {
+              "jpRuby": "夜[よる]から 頭[あたま]が ひどく 痛[いた]いんです。",
+              "en": "My head has been hurting badly since last night."
+            }
+          ]
+        },
+        {
+          "id": "onaka_ga_itai",
+          "jpRuby": "お腹[なか]が 痛[いた]い",
+          "reading": "おなかが いたい",
+          "en": "Stomachache",
+          "scene": "sym_stomachache",
+          "accentColor": "#D96B43",
+          "accentSoft": "#FDECE4",
+          "situation": {
+            "jpRuby": "おなかが 痛[いた]い ときや、 ごはんの あとに きもちが 悪[わる]い ときに 使[つか]います。",
+            "en": "Use this when your stomach hurts or feels upset after eating."
+          },
+          "examples": [
+            {
+              "jpRuby": "朝[あさ]から お腹[なか]が 痛[いた]いです。",
+              "en": "I have had a stomachache since this morning."
+            },
+            {
+              "jpRuby": "ごはんの あとで、 お腹[なか]が すこし 痛[いた]いです。",
+              "en": "My stomach hurts a little after eating."
+            },
+            {
+              "jpRuby": "おとといから お腹[なか]の 痛[いた]みが あります。",
+              "en": "I have had stomach pain since two days ago."
+            }
+          ]
+        },
+        {
+          "id": "nodo_ga_itai",
+          "jpRuby": "喉[のど]が 痛[いた]い",
+          "reading": "のどが いたい",
+          "en": "Sore throat",
+          "scene": "sym_throat",
+          "accentColor": "#C97A1A",
+          "accentSoft": "#FEF3DF",
+          "situation": {
+            "jpRuby": "つばや 水[みず]を のむ ときに、 のどが ヒリヒリ 痛[いた]い ときに 言[い]います。",
+            "en": "Say this when your throat stings or hurts when swallowing."
+          },
+          "examples": [
+            {
+              "jpRuby": "きのうから 喉[のど]が 痛[いた]いです。",
+              "en": "I have had a sore throat since yesterday."
+            },
+            {
+              "jpRuby": "水[みず]を のむと、 喉[のど]が すこし 痛[いた]いです。",
+              "en": "My throat hurts a little when I drink water."
+            },
+            {
+              "jpRuby": "声[こえ]が 出[で]にくくて、 喉[のど]の 痛[いた]みが あります。",
+              "en": "It's hard to speak, and I have throat pain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titleJpRuby": "かぜの 症状[しょうじょう]",
+      "titleEn": "Cold Symptoms",
+      "narration": {
+        "text": "つぎは、 かぜを ひいた ときに よく 使[つか]う 言葉[ことば]です。"
+      },
+      "words": [
+        {
+          "id": "seki_ga_deru",
+          "jpRuby": "咳[せき]が 出[で]る",
+          "reading": "せきが でる",
+          "en": "Have a cough",
+          "scene": "sym_cough",
+          "accentColor": "#2B8A9E",
+          "accentSoft": "#E2F4F8",
+          "situation": {
+            "jpRuby": "ゴホゴホ せきが 止[と]まらない ときに、 お医者[いしゃ]さんに 伝[つた]えます。",
+            "en": "Tell the doctor this when you keep coughing."
+          },
+          "examples": [
+            {
+              "jpRuby": "三日前[みっかまえ]から 咳[せき]が 出[で]ます。",
+              "en": "I have had a cough since three days ago."
+            },
+            {
+              "jpRuby": "夜[よる]になると、 咳[せき]が ひどく 出[で]ます。",
+              "en": "At night, my cough gets really bad."
+            },
+            {
+              "jpRuby": "すこし 咳[せき]が あります。",
+              "en": "I have a slight cough."
+            }
+          ]
+        },
+        {
+          "id": "hanamizu_ga_deru",
+          "jpRuby": "鼻水[はなみず]が 出[で]る",
+          "reading": "はなみずが でる",
+          "en": "Runny nose",
+          "scene": "sym_runny_nose",
+          "accentColor": "#3A6CC6",
+          "accentSoft": "#E5EEFC",
+          "situation": {
+            "jpRuby": "はなみずが 止[と]まらない ときや、 花粉症[かふんしょう]の ときに 使[つか]います。",
+            "en": "Use this when you have a runny nose or seasonal allergies."
+          },
+          "examples": [
+            {
+              "jpRuby": "けさから 鼻水[はなみず]が 出[で]ます。",
+              "en": "I have had a runny nose since this morning."
+            },
+            {
+              "jpRuby": "くしゃみと 鼻水[はなみず]が 止[と]まりません。",
+              "en": "My sneezing and runny nose won't stop."
+            }
+          ]
+        },
+        {
+          "id": "karada_ga_darui",
+          "jpRuby": "体[からだ]が だるい",
+          "reading": "からだが だるい",
+          "en": "Feel sluggish / fatigued",
+          "scene": "sym_fatigue",
+          "accentColor": "#6B5BB8",
+          "accentSoft": "#ECE9FA",
+          "situation": {
+            "jpRuby": "からだ全体[ぜんたい]が 重[おも]くて、 疲[つか]れて 力[ちから]が 出[で]ない ときに 言[い]います。",
+            "en": "Say this when your whole body feels heavy, tired, and low on energy."
+          },
+          "examples": [
+            {
+              "jpRuby": "きのうから 体[からだ]が とても だるいです。",
+              "en": "My body has felt very sluggish since yesterday."
+            },
+            {
+              "jpRuby": "熱[ねつ]は ないけれど、 体[からだ]が すこし だるいです。",
+              "en": "I don't have a fever, but my body feels a bit fatigued."
+            },
+            {
+              "jpRuby": "だるさが あって、 よく 動[うご]けません。",
+              "en": "I feel fatigued and can't move around well."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titleJpRuby": "体調[たいちょう]の 変化[へんか]",
+      "titleEn": "Body Sensations",
+      "narration": {
+        "text": "つぎは、 きぶんが 悪[わる]い ときや 体調[たいちょう]の 変化[へんか]を 伝[つた]える 言葉[ことば]です。"
+      },
+      "words": [
+        {
+          "id": "samuke_ga_suru",
+          "jpRuby": "寒気[さむけ]が する",
+          "reading": "さむけが する",
+          "en": "Have chills",
+          "scene": "sym_chills",
+          "accentColor": "#2E7EA8",
+          "accentSoft": "#E0F2FA",
+          "situation": {
+            "jpRuby": "へやが あたたかくても、 ブルブル 寒[さむ]く かんじる ときに 使[つか]います。",
+            "en": "Use this when you feel cold and shivery even in a warm room."
+          },
+          "examples": [
+            {
+              "jpRuby": "さっきから 寒気[さむけ]が します。",
+              "en": "I have been having chills for a little while."
+            },
+            {
+              "jpRuby": "すこし 寒気[さむけ]が して、 頭[あたま]も 重[おも]いです。",
+              "en": "I have mild chills and my head feels heavy too."
+            },
+            {
+              "jpRuby": "きのうの 夜[よる]から 寒気[さむけ]が あります。",
+              "en": "I have had chills since last night."
+            }
+          ]
+        },
+        {
+          "id": "hakike_ga_suru",
+          "jpRuby": "吐[は]き気[け]が する",
+          "reading": "はきけが する",
+          "en": "Feel nauseous",
+          "scene": "sym_nausea",
+          "accentColor": "#5E8C5A",
+          "accentSoft": "#E6F4E4",
+          "situation": {
+            "jpRuby": "おなかが ムカムカ して、 吐[は]きそうな ときに お医者[いしゃ]さんに 伝[つた]えます。",
+            "en": "Tell the doctor this when your stomach feels queasy like you might throw up."
+          },
+          "examples": [
+            {
+              "jpRuby": "きのうから 吐[は]き気[け]が します。",
+              "en": "I have felt nauseous since yesterday."
+            },
+            {
+              "jpRuby": "食[た]べた あとに すこし 吐[は]き気[け]が あります。",
+              "en": "I feel a little nauseous after eating."
+            }
+          ]
+        },
+        {
+          "id": "memai_ga_suru",
+          "jpRuby": "めまいが する",
+          "reading": "めまいが する",
+          "en": "Feel dizzy",
+          "scene": "sym_dizzy",
+          "accentColor": "#8E5BB8",
+          "accentSoft": "#F2E9FA",
+          "situation": {
+            "jpRuby": "立[た]った ときなどに、 頭[あたま]が ぐるぐる 回[まわ]るように かんじる ときに 言[い]います。",
+            "en": "Say this when your head feels like it's spinning, such as when standing up."
+          },
+          "examples": [
+            {
+              "jpRuby": "朝[あさ] 起[お]きた ときから めまいが します。",
+              "en": "I have felt dizzy since waking up this morning."
+            },
+            {
+              "jpRuby": "立[た]ち上[あ]がると、 すこし めまいが します。",
+              "en": "I feel a little dizzy when I stand up."
+            },
+            {
+              "jpRuby": "ときどき めまいが あります。",
+              "en": "I get dizzy sometimes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titleJpRuby": "肌[はだ]と アレルギー",
+      "titleEn": "Skin & Allergies",
+      "narration": {
+        "text": "さいごは、 肌[はだ]の しょうじょうと、 とても 大切[たいせつ]な アレルギーの 言葉[ことば]です。"
+      },
+      "words": [
+        {
+          "id": "kayui",
+          "jpRuby": "痒[かゆ]い",
+          "reading": "かゆい",
+          "en": "Itchy",
+          "scene": "sym_itchy",
+          "accentColor": "#C85A82",
+          "accentSoft": "#FCE8F0",
+          "situation": {
+            "jpRuby": "肌[はだ]や 目[め]を かきたく なる ときに 使[つか]います。 どこが 痒[かゆ]いか 指[ゆび]で さして 伝[つた]えましょう。",
+            "en": "Use this when your skin or eyes itch. Point to show the doctor where it itches."
+          },
+          "examples": [
+            {
+              "jpRuby": "きのうから うでが 痒[かゆ]いです。",
+              "en": "My arm has been itchy since yesterday."
+            },
+            {
+              "jpRuby": "顔[かお]が すこし 痒[かゆ]くて、 赤[あか]いです。",
+              "en": "My face is a little itchy and red."
+            },
+            {
+              "jpRuby": "夜[よる]になると、 背中[せなか]の かゆみが あります。",
+              "en": "At night, my back gets itchy."
+            }
+          ]
+        },
+        {
+          "id": "hareteiru",
+          "jpRuby": "腫[は]れている",
+          "reading": "はれている",
+          "en": "Swollen",
+          "scene": "sym_swollen",
+          "accentColor": "#D4604A",
+          "accentSoft": "#FDEAE6",
+          "situation": {
+            "jpRuby": "けがや 虫[むし]さされ などで、 からだの 一部[いちぶ]が ふくらんで しまった ときに 使[つか]います。",
+            "en": "Use this when part of your body has puffed up from an injury or bug bite."
+          },
+          "examples": [
+            {
+              "jpRuby": "きのうから 足首[あしくび]が 腫[は]れています。",
+              "en": "My ankle has been swollen since yesterday."
+            },
+            {
+              "jpRuby": "ほっぺたが すこし 腫[は]れて 痛[いた]いです。",
+              "en": "My cheek is a little swollen and hurts."
+            }
+          ]
+        },
+        {
+          "id": "arerugi_ga_aru",
+          "jpRuby": "アレルギーが ある",
+          "reading": "あれるぎーが ある",
+          "en": "Have an allergy",
+          "scene": "sym_allergy",
+          "accentColor": "#2F7A50",
+          "accentSoft": "#E4F1E8",
+          "situation": {
+            "jpRuby": "薬[くすり]や 食[た]べもので 体[からだ]が 悪[わる]く なる ときに かならず 伝[つた]えます。 とても 大切[たいせつ]です。",
+            "en": "Always tell the doctor if a medicine or food triggers a reaction. Very important!"
+          },
+          "examples": [
+            {
+              "jpRuby": "薬[くすり]の アレルギーが あります。",
+              "en": "I have a medicine allergy."
+            },
+            {
+              "jpRuby": "たまごと ピーナッツの アレルギーが あります。",
+              "en": "I have egg and peanut allergies."
+            },
+            {
+              "jpRuby": "花粉[かふん]の アレルギーが すこし あります。",
+              "en": "I have a mild pollen allergy."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": {
+    "titleJpRuby": "ミニクイズ",
+    "titleEn": "Hospital Symptoms Mini Quiz",
+    "questionHeaderJpRuby": "なんと いいますか？",
+    "thinkPromptEn": "How do you tell the doctor?",
+    "waitingPrompt": "なんと いいますか？ · How do you tell the doctor?",
+    "intro": {
+      "text": "ここで ミニクイズです！ 三[みっ]つの しつもんに こたえてみましょう。",
+      "say": "ここで ミニクイズです！ みっつの しつもんに こたえてみましょう。"
+    },
+    "questions": [
+      {
+        "id": "q1_throat",
+        "scene": "sym_throat",
+        "promptJpRuby": "のどが いたいとき",
+        "promptEn": "When your throat hurts",
+        "questionJpRuby": "第一問[だいいちもん]。 のどが いたいとき、 なんと いいますか？",
+        "answerJpRuby": "喉[のど]が 痛[いた]いです",
+        "answerEn": "I have a sore throat",
+        "answerLineJpRuby": "せいかいは、「喉[のど]が 痛[いた]いです」です！",
+        "accentColor": "#C97A1A",
+        "accentSoft": "#FEF3DF"
+      },
+      {
+        "id": "q2_dizzy",
+        "scene": "sym_dizzy",
+        "promptJpRuby": "めまいが するとき",
+        "promptEn": "When you feel dizzy",
+        "questionJpRuby": "第二問[だいにもん]。 頭[あたま]が ぐるぐる 回[まわ]る とき、 なんと いいますか？",
+        "answerJpRuby": "めまいが します",
+        "answerEn": "I feel dizzy",
+        "answerLineJpRuby": "せいかいは、「めまいが します」です！",
+        "accentColor": "#8E5BB8",
+        "accentSoft": "#F2E9FA"
+      },
+      {
+        "id": "q3_allergy",
+        "scene": "sym_allergy",
+        "promptJpRuby": "薬[くすり]の アレルギーが あるとき",
+        "promptEn": "Telling the doctor you have a medicine allergy",
+        "questionJpRuby": "第三問[だいさんもん]。 薬[くすり]の アレルギーを つたえるとき、 なんと いいますか？",
+        "answerJpRuby": "薬[くすり]の アレルギーが あります",
+        "answerEn": "I have a medicine allergy",
+        "answerLineJpRuby": "せいかいは、「薬[くすり]の アレルギーが あります」です！",
+        "accentColor": "#2F7A50",
+        "accentSoft": "#E4F1E8"
+      }
+    ]
+  },
+  "outro": [
+    {
+      "id": "thanks",
+      "text": "おつかれさまでした！",
+      "rate": "+4%"
+    },
+    {
+      "id": "recap",
+      "text": "病院[びょういん]シリーズ 全[ぜん]3回[かい]、 完走[かんそう] おめでとうございます！",
+      "say": "びょういんシリーズ ぜんさんかい、 かんそう おめでとうございます！",
+      "rate": "+4%"
+    },
+    {
+      "id": "cta",
+      "text": "よかったら、 チャンネル登録[とうろく]と 高評価[こうひょうか]、 クイズの 結果[けっか]も コメントで 教[おし]えてくださいね！",
+      "rate": "+4%"
+    },
+    {
+      "id": "teaser",
+      "text": "つぎは コンビニや 市役所[しやくしょ]など、 べんきょうしたい テーマを コメントで 教[おし]えてください！",
+      "rate": "+4%"
+    },
+    {
+      "id": "bye",
+      "text": "また 次[つぎ]の 動画[どうが]で 会[あ]いましょう！",
+      "rate": "+4%"
+    }
+  ]
+}

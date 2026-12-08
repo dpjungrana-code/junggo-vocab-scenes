@@ -1,6 +1,6 @@
 import React from 'react';
 import { Easing, interpolate, useCurrentFrame } from 'remotion';
-import { FuriganaText } from '../../components/FuriganaText';
+import { FuriganaText, stripRuby } from '../../components/FuriganaText';
 import { BRAND, LogoCard } from '../../components/branding/JungGoLogo';
 import { FlowSubtitle } from '../../components/flow/FlowSubtitle';
 import { fadeUp } from '../../components/flow/motion';
@@ -46,6 +46,7 @@ export const FlowOutroScene: React.FC<FlowOutroSceneProps> = ({
   const likeAt = cta.startFrame + Math.round(ctaLen * 0.42);
   const commentAt = cta.startFrame + Math.round(ctaLen * 0.56);
   const swapAt = teaser.startFrame - 6;
+  const teaserLen = stripRuby(episode.teaser.jpRuby).length;
 
   return (
     <div
@@ -172,13 +173,13 @@ export const FlowOutroScene: React.FC<FlowOutroSceneProps> = ({
                   letterSpacing: '0.08em',
                 }}
               >
-                NEXT · {episode.teaser.label}
+                {episode.teaser.badgeText ?? `NEXT · ${episode.teaser.label}`}
               </span>
               <FuriganaText
                 text={episode.teaser.jpRuby}
                 theme={theme}
-                fontSize={50}
-                rubySize={19}
+                fontSize={teaserLen > 14 ? 42 : 50}
+                rubySize={teaserLen > 14 ? 16 : 19}
                 fontFamily={displayFont}
               />
               <span style={{ fontFamily: bodyFont, fontSize: 28, fontWeight: 700, color: BRAND.greenDeep }}>

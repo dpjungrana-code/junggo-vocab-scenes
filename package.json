@@ -19,8 +19,11 @@
     "stills:ep01:4k": "node scripts/stills_flow.mjs ep01_hospital_flow --res 4k --word 1",
     "tts:ep02": ".venv/bin/python scripts/generate_tts.py data/ep02_hospital_departments.json",
     "stills:ep02": "node scripts/stills_flow.mjs ep02_hospital_departments --res 2k --word 5 --examples-word longest --extra",
+    "tts:ep03": ".venv/bin/python scripts/generate_tts.py data/ep03_hospital_symptoms.json",
+    "stills:ep03": "node scripts/stills_flow.mjs ep03_hospital_symptoms --res 2k --word 12 --examples-word longest --extra",
     "colab:render": "node scripts/render_colab.mjs --episode ep01_hospital_flow",
     "colab:render:ep02": "node scripts/render_colab.mjs --episode ep02_hospital_departments",
+    "colab:render:ep03": "node scripts/render_colab.mjs --episode ep03_hospital_symptoms",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src scripts",
     "check": "npm run typecheck && npm run lint"

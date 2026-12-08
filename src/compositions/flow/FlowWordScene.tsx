@@ -112,8 +112,8 @@ export const FlowWordScene: React.FC<FlowWordSceneProps> = ({
   );
   const practice = plan.examples.find((ex) => abs >= ex.practiceStart && abs < ex.practiceEnd);
   const titleLen = stripRuby(word.jpRuby).length;
-  const stageAFontSize = titleLen <= 4 ? 124 : titleLen <= 7 ? 94 : 68;
-  const stageARubySize = titleLen <= 4 ? 40 : titleLen <= 7 ? 31 : 24;
+  const stageAFontSize = titleLen <= 4 ? 124 : titleLen <= 7 ? 94 : titleLen <= 9 ? 78 : 68;
+  const stageARubySize = titleLen <= 4 ? 40 : titleLen <= 7 ? 31 : titleLen <= 9 ? 27 : 24;
   const stageAEnSize = word.en.length > 26 ? 42 : 54;
   const compactStack = titleLen >= 5 || word.en.length > 24;
   const accentColor = word.accentColor ?? theme.palette.accent;

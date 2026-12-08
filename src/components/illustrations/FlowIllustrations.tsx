@@ -15,6 +15,7 @@ import { AnimatedSketchPath } from '../SketchPrimitives';
 import { BRAND } from '../branding/JungGoLogo';
 import { DEPARTMENT_SCENE_KEYS, DepartmentIllustration } from './DepartmentIllustrations';
 import { FeverPersonIllustration } from './HospitalScenes';
+import { SYMPTOM_SCENE_KEYS, SymptomIllustration } from './SymptomIllustrations';
 
 /** All flow illustrations are authored in this viewBox. */
 export const ILLU_W = 600;
@@ -289,7 +290,12 @@ const SCENES: Record<string, Shape[]> = {
   ],
 };
 
-export const FLOW_SCENE_KEYS = [...Object.keys(SCENES), ...DEPARTMENT_SCENE_KEYS, 'fever'];
+export const FLOW_SCENE_KEYS = [
+  ...Object.keys(SCENES),
+  ...DEPARTMENT_SCENE_KEYS,
+  ...SYMPTOM_SCENE_KEYS,
+  'fever',
+];
 
 // ---------- renderer ----------
 
@@ -415,6 +421,18 @@ export const FlowIllustration: React.FC<FlowIllustrationProps> = ({
   if (DEPARTMENT_SCENE_KEYS.includes(scene)) {
     return (
       <DepartmentIllustration
+        scene={scene}
+        theme={theme}
+        startFrame={startFrame}
+        fontFamily={fontFamily}
+        width={width}
+      />
+    );
+  }
+
+  if (SYMPTOM_SCENE_KEYS.includes(scene)) {
+    return (
+      <SymptomIllustration
         scene={scene}
         theme={theme}
         startFrame={startFrame}
